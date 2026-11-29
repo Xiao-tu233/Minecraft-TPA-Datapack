@@ -3,6 +3,22 @@
             str temp.output.menu.actions[].space, str temp.output.menu.actions[].brackets, \
             str temp.output.menu.actions[].slot_key // Temporary key for locating action entries \
 
+tellraw @s [{storage: "tpa:tpa", nbt: "temp.output.menu.charbar_title[0]"}, {storage: "tpa:tpa", nbt: "temp.output.menu.title"}, {storage: "tpa:tpa", nbt: "temp.output.menu.charbar_title[1]"}]
+tellraw @s [{storage: "tpa:tpa", nbt: "temp.output.menu.body"}, "\n"]
+tellraw @s [\
+    {}\
+]
+
+
+
+tellraw @s ["", \
+    {text: "", click_event: {type: "run_command", command: "/function tpa:users/pages/previous"}, extra: [{storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/previous\"}}].brackets[0]"}, {storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/previous\"}}].label"}, {storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/previous\"}}].brackets[1]"}], hover_event: {storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/previous\"}}].tooltip"}}, \
+    "                ", \
+    {text: "", click_event: {type: "run_command", command: "/function tpa:users/pages/previous"}, extra: [{storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/previous\"}}].brackets[0]"}, {storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/previous\"}}].label"}, {storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/previous\"}}].brackets[1]"}], hover_event: {storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/previous\"}}].tooltip"}}, \
+]
+
+
+
 data remove storage tpa:tpa temp.args
 data remove storage tpa:tpa temp.output.menu.actions[].space
 data remove storage tpa:tpa temp.output.menu.actions[].brackets

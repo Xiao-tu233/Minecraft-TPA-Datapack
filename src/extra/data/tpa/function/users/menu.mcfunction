@@ -78,7 +78,7 @@ data modify storage tpa:tpa temp.output.menu.actions set value [\
     {action: {type: "minecraft:run_command", command: "/function tpa:users/page/previous"}, label: "", tooltip: ""}, \
     {label: ""}, \
     {label: ""}, \
-    {action: {type: "minecraft:run_command", command: "/function tpa:users/page/next"}, label: "", tooltip: "", chatbar_label: ""}, \
+    {action: {type: "minecraft:run_command", command: "/function tpa:users/page/next"}, label: "", tooltip: ""}, \
     {label: ""} \
     ]
 data modify storage tpa:tpa temp.output.menu.actions[].width set value 100
