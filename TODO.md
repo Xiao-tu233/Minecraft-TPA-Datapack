@@ -262,12 +262,13 @@ Project To-do lists:
                     execute as @a[scores={...=1..}] run scoreboard players remove @s ... 1
       The reason why it can't be a must because we must have the maxinum distance when using binary format.
 - [ ] output/ 文件夹的接口应该更明确使用temp.output存储内的内容作为参数来源 不应该使用loaded_lang
-　　　　考虑进一步整合 output 中的接口 分离 通知(notice) 和 菜单(Menu), 菜单更多的直接利用已有的dialog定义格式
+　　　　考虑进一步整合 output 中的接口 分离 通知(notification) 和 菜单(Menu), 菜单更多的直接利用已有的dialog定义格式
 - [ ] 考虑减少item作为锚点 而是盔甲架 例子如下
   summon armor_stand ~ ~ ~ {Tags:["tpa.teleport_anchor"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b,Silent:1b}
 - [ ] For 1.17+ consider use entity mark to replace most of the visual items
 - [ ] 后续添加output/standard/with_actions, output/one_arg/with_actions接口 用于在普通通知语句后面添加按钮
 　　　 - [ ] menu 统一使用 tpa:output/menu接口
+　　　 - [ ] 考虑统一翻页控件 同时玩家同时只可以操作一个菜单 
 - [ ] Rename: tpa.is_online, tpa.if_death -> tpa.online, tpa.died
 
 
