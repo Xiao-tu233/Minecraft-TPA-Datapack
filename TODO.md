@@ -323,7 +323,7 @@ Project To-do lists:
    - rid 与内容版本不是同一概念；本次不额外引入编辑版本冲突检查
 
 - [ ] 带按钮通知使用每玩家独立的 20 槽循环操作缓存
-   - 使用 tpa 的 52..71，对应通知按钮槽位 1..20
+   - 使用 tpa 的 52..71，对应通知按钮槽位 1..20 (暂时规定 考虑预留通用槽位如翻页)
    - 按按钮数量分配，不按通知条数分配；无按钮通知不占槽位
    - 每条带两个按钮的通知占用两个槽位
    - 保存下一分配槽位 next_slot 和各槽位的操作类型、参数、目标身份
@@ -374,6 +374,28 @@ Project To-do lists:
       - 不得清掉其他玩家正在接收的输入
    - 修改同一条记录时采用后确认者生效，不额外加入 revision 冲突拦截
    - reload 可作为放弃未完成输入会话、清理输入状态的兜底，但不得重置 rid 分配计数
+- [ ] copy_to_clipboard操作类型根据版本如此操作:
+   - 1.13-1.20.1 不提供动态的copy_to_clipboard操作
+   - 1.20.2-1.21.4 菜单中的操作则给出二级菜单 该菜单使用宏函数填入数值
+   - 1.21.5 使用 {text: ..., click_event: {action: "copy_to_clipboard", value: 预期复制值}} 传入menu接口中原有用于字符串的数据存储路径 注意避免菜单接口定义中需要避免外部仍存在click_event字段覆盖被解析的原copy_to_clipboard字段
+     ex. 预期效果为标签文本是 temp.test.input 剪切板文本为 temp.test.clipboard
+     ```mcfunction
+     #> (function) tpa:test/input_handler
+     data modify storage tpa:tpa temp.output.menu.actions[{slot_key:"test"}].chatbar_label.click_event.action set value "copy_to_clipboard"
+     data modify storage tpa:tpa temp.output.menu.actions[{slot_key:"test"}].chatbar_label.text set from storage tpa:tpa temp.test.input
+     data modify storage tpa:tpa temp.output.menu.actions[{slot_key:"test"}].chatbar_label.click_event.value set from storage tpa:tpa temp.test.input
+     # ... 其他字段定义
+     ```
+
+     ```mcfunction
+     #> (function) tpa:output/menu
+     ...
+     # 省略了其他的无关组件, 注意外部不允许定义其他click_event否则会覆盖原有动态click_event
+     tellraw @s [..., {interpret: true, storage: 'tpa:tpa', nbt: 'temp.ouptut.menu.actions[{slot_key:"test"}].chatbar_label', hover_event: {...}}, ...]
+     ...
+     ```
+   - 1.21.6- 聊天栏行为与1.21.5一致 对话框菜单则直接将 actions[].action.value 赋值需要复制的内容
+   - 通知输出类型若存在该操作类型则使用新定义的output接口对变量部分携带copy_to_clipboard的点击事件内容使用宏参数填入(1.20.2+, 用于类似广播坐标等场景)
 
 - [ ] 普通玩家数值输入改为菜单数字键盘
    - 数字键盘本身是普通菜单，复用 tpa 的 2..51，不新增 trigger 或专用数值区间
