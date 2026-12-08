@@ -1,0 +1,9 @@
+function tpa:users/ui/read
+scoreboard players set #users.legacy_uuid_count tpa.variables 0
+execute store result score #users.legacy_uuid_count tpa.variables run data get storage tpa:tpa temp.users_ui.edit.uuid_count
+tellraw @s ["", {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_uuid_progress", color: "yellow"}, " ", {score: {name: "#users.legacy_uuid_count", objective: "tpa.variables"}, color: "yellow"}, "/4  ", {storage: "tpa:tpa", nbt: "temp.users_ui.edit.uuid_array", color: "aqua"}]
+execute if score #users.legacy_uuid_count tpa.variables matches 0..3 run tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "suggest_command", command: "/data modify storage tpa:tpa temp.users_mailbox set value 0"}, hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_uuid_item_input"}}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_uuid_item_input", color: "aqua"}, "]"]}]
+execute if score #users.legacy_uuid_count tpa.variables matches 0..3 run tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "run_command", command: "/function tpa:users/edit/legacy_uuid/next"}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_uuid_next", color: "green"}, "]"]}]
+execute if score #users.legacy_uuid_count tpa.variables matches 4 run tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "run_command", command: "/function tpa:users/edit/legacy_uuid/apply"}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_apply", color: "green"}, "]"]}]
+execute if data storage tpa:tpa temp.users_ui.edit{action:6} run function tpa:users/edit/legacy_uuid/name
+tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "run_command", command: "/function tpa:users/edit/close"}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_back", color: "gray"}, "]"]}]

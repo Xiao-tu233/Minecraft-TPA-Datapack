@@ -1,0 +1,22 @@
+# This renderer deliberately does not use output/menu. Each input has its own
+# mailbox command and its own apply command, so the user can choose the input
+# representation without a shared output schema.
+tellraw @s ["", {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_dialog_title", color: "aqua"}]
+
+# Set UUID: native integer array.
+execute if data storage tpa:tpa temp.users_ui.edit{action:3} run tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "suggest_command", command: "/data modify storage tpa:tpa temp.users_mailbox set value [I; 1, 1, 1, 1]"}, hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_uuid_array_input"}}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_uuid_array_input", color: "aqua"}, "]"]}]
+execute if data storage tpa:tpa temp.users_ui.edit{action:3} run tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "run_command", command: "/function tpa:users/edit/receive"}, hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_apply_uuid_array"}}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_apply_uuid_array", color: "green"}, "]"]}]
+
+# Move a UID record to another slot.
+execute if data storage tpa:tpa temp.users_ui.edit{action:4} run tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "suggest_command", command: "/data modify storage tpa:tpa temp.users_mailbox set value 1"}, hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_uid_input"}}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_uid_input", color: "aqua"}, "]"]}]
+execute if data storage tpa:tpa temp.users_ui.edit{action:4} run tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "run_command", command: "/function tpa:users/edit/receive"}, hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_apply"}}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_apply", color: "green"}, "]"]}]
+
+# Register a profile by native UUID array or player name.
+execute if data storage tpa:tpa temp.users_ui.edit{action:6} run tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "suggest_command", command: "/data modify storage tpa:tpa temp.users_mailbox set value {uuid:[I; 1, 1, 1, 1]}"}, hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_uuid_array_input"}}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_uuid_array_input", color: "aqua"}, "]"]}]
+execute if data storage tpa:tpa temp.users_ui.edit{action:6} run tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "run_command", command: "/function tpa:users/edit/receive"}, hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_apply_uuid_array"}}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_apply_uuid_array", color: "green"}, "]"]}]
+execute if data storage tpa:tpa temp.users_ui.edit{action:6} run tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "suggest_command", command: "/data modify storage tpa:tpa temp.users_mailbox set value {name:\"\"}"}, hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_name_input"}}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_name_input", color: "aqua"}, "]"]}]
+execute if data storage tpa:tpa temp.users_ui.edit{action:6} run tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "run_command", command: "/function tpa:users/edit/receive"}, hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_apply_name"}}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_apply_name", color: "green"}, "]"]}]
+
+function tpa:users/edit/input/uuid_string_chatbar
+
+tellraw @s ["  ", {text: "[", color: "white", click_event: {action: "run_command", command: "/function tpa:users/edit/close"}, hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_back"}}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "loaded_lang.users_edit_back", color: "gray"}, "]"]}]

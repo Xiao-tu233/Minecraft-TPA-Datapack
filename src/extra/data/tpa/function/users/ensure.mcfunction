@@ -1,3 +1,4 @@
+# Parent function: tpa:on_join
 # Resolve UUID once per join. The scoreboard is the runtime UID cache.
 function tpa:get_name
 data remove storage tpa:tpa temp.users_join

@@ -1,3 +1,4 @@
+# Parent function: tpa:users/ensure, tpa:users/ensure/check_name, tpa:users/ensure/by_uid
 # UUID matches win over stale scoreboard UIDs, including after an offline swap.
 execute store result score #users.join.uid tpa.variables run data get storage tpa:tpa temp.users.result.uid
 scoreboard players set #users.join.occupied tpa.variables 0

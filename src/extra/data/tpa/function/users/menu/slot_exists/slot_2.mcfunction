@@ -16,6 +16,12 @@ data modify storage tpa:tpa temp.users.menu_action.tooltip set from storage tpa:
 data modify storage tpa:tpa temp.users.menu_action.action.value set string storage tpa:tpa temp.users.menu_user_entries[2].uuid
 data modify storage tpa:tpa temp.output.menu.actions[{action:{command: "/function tpa:users/copy_uuid/slot_2"}}] merge from storage tpa:tpa temp.users.menu_action
 
+data remove storage tpa:tpa temp.users.menu_action
+data modify storage tpa:tpa temp.users.menu_action.brackets set from storage tpa:tpa temp.output_components.button_brackets.edit
+data modify storage tpa:tpa temp.users.menu_action.space set value " "
+data modify storage tpa:tpa temp.users.menu_action.label set from storage tpa:tpa loaded_lang.users_button_set_name
+data modify storage tpa:tpa temp.users.menu_action.tooltip set from storage tpa:tpa loaded_lang.users_button_set_name_hoverevent
+data modify storage tpa:tpa temp.output.menu.actions[{action:{command:"/function tpa:users/set_name/slot_2"}}] merge from storage tpa:tpa temp.users.menu_action
 
 data remove storage tpa:tpa temp.users.menu_action
 data modify storage tpa:tpa temp.users.menu_action.brackets set from storage tpa:tpa temp.output_components.button_brackets.edit
@@ -37,12 +43,3 @@ data modify storage tpa:tpa temp.users.menu_action.space set value " "
 data modify storage tpa:tpa temp.users.menu_action.label set from storage tpa:tpa loaded_lang.users_button_remove
 data modify storage tpa:tpa temp.users.menu_action.tooltip set from storage tpa:tpa loaded_lang.users_button_remove_hoverevent
 data modify storage tpa:tpa temp.output.menu.actions[{action:{command:"/function tpa:users/remove/slot_2"}}] merge from storage tpa:tpa temp.users.menu_action
-data remove storage tpa:tpa temp.users.menu_action
-data modify storage tpa:tpa temp.users.menu_action.brackets set from storage tpa:tpa temp.output_components.button_brackets.empty
-data modify storage tpa:tpa temp.users.menu_action.space set value ""
-data modify storage tpa:tpa temp.users.menu_action.label set value ""
-data modify storage tpa:tpa temp.users.menu_action.tooltip set value ""
-data modify storage tpa:tpa temp.output.menu.actions[{action:{command:"/function tpa:users/register_new/slot_2"}}] merge from storage tpa:tpa temp.users.menu_action
-data remove storage tpa:tpa temp.output.menu.actions[{action:{command:"/function tpa:users/register_new/slot_2"}}].action
-data modify storage tpa:tpa temp.output.menu.actions[{action:{command:"/function tpa:users/select_existed/slot_2"}}] merge from storage tpa:tpa temp.users.menu_action
-data remove storage tpa:tpa temp.output.menu.actions[{action:{command:"/function tpa:users/select_existed/slot_2"}}].action

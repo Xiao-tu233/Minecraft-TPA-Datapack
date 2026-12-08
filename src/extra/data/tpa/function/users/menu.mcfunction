@@ -72,39 +72,34 @@ execute if score #users.page_empty tpa.variables matches 1 run function tpa:user
 data modify storage tpa:tpa temp.output.menu.actions set value [\
     {action: {type: "minecraft:copy_to_clipboard"}, slot_key: "name_slot_0"}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/copy_uuid/slot_0"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/set_name/slot_0"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uuid/slot_0"}},\
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uid/slot_0"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/remove/slot_0"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/register_new/slot_0"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/select_existed/slot_0"}}, \
     {action: {type: "minecraft:copy_to_clipboard"}, slot_key: "name_slot_1"}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/copy_uuid/slot_1"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/set_name/slot_1"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uuid/slot_1"}},\
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uid/slot_1"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/remove/slot_1"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/register_new/slot_1"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/select_existed/slot_1"}}, \
     {action: {type: "minecraft:copy_to_clipboard"}, slot_key: "name_slot_2"}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/copy_uuid/slot_2"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/set_name/slot_2"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uuid/slot_2"}},\
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uid/slot_2"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/remove/slot_2"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/register_new/slot_2"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/select_existed/slot_2"}}, \
     {action: {type: "minecraft:copy_to_clipboard"}, slot_key: "name_slot_3"}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/copy_uuid/slot_3"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/set_name/slot_3"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uuid/slot_3"}},\
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uid/slot_3"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/remove/slot_3"}},  \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/register_new/slot_3"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/select_existed/slot_3"}}, \
     {action: {type: "minecraft:copy_to_clipboard"}, slot_key: "name_slot_4"}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/copy_uuid/slot_4"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/set_name/slot_4"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uuid/slot_4"}},\
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uid/slot_4"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/remove/slot_4"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/register_new/slot_4"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/select_existed/slot_4"}}, \
     {label: ""}, \
     {action: {type: "minecraft:run_command", command: "/function tpa:users/page/previous"}, label: "", tooltip: ""}, \
     {label: ""}, \
