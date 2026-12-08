@@ -424,6 +424,7 @@ Project To-do lists:
    - 同一记录由多人确认时，符合后确认者生效的约定
    - reload 后 UI/输入状态清理与长期 rid 计数保留
    - 在各目标版本检查 trigger、文本组件、dialog 及输入兼容性
+   - output/menu 接口新增参数记录对话框每行的最大列数 用于计算menu所需要的tellraw显示行数
 
 ## Long-term Research (“哪些东西需要长期探索？”)
 - [ ] Chest menu

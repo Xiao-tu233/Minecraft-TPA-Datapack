@@ -2,6 +2,7 @@
 # @return: data storage tpa:tpa temp.name
 tag @s add self
 data remove storage tpa:tpa temp.text
+data remove storage tpa:tpa temp.name
 
 execute unless entity @n[type=minecraft:text_display,tag=tpa.text_display] run say entity doesn't exist
 

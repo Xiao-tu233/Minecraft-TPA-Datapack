@@ -1,2 +1,1 @@
-# Duplicate UUID records are data corruption; never append a third record.
-execute if score #debug_mode tpa.config matches 1 run tellraw @a ["[§bTPA§r] §6Debug§r: users UUID lookup is ambiguous for ", {selector: "@s"}, ". No record was added."]
+execute if score #debug_mode tpa.config matches 1 run tellraw @a ["[§bTPA§r] §6Debug§r: could not bind users record for ", {selector: "@s"}, "; check duplicate UUIDs, UIDs or the users storage."]

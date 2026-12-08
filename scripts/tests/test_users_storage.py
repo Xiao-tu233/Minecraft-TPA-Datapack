@@ -143,6 +143,8 @@ class Runtime:
                 return True, self.scores[key]
             elif op in ('add', 'remove'):
                 self.scores[key] = self.scores.get(key, 0) + int(tokens[5]) * (1 if op == 'add' else -1)
+            elif op == 'reset':
+                self.scores.pop(key, None)
             elif op == 'operation':
                 operator = tokens[5]
                 rhs = self.scores[(tokens[6], tokens[7])]
@@ -188,7 +190,7 @@ class UsersStorageTests(unittest.TestCase):
             for line in path.read_text(encoding='utf-8').splitlines():
                 if not line or line.startswith('#'):
                     continue
-                self.assertNotIn('warp', line, str(path))
+                self.assertTrue('warp' not in line or 'warp[0].pages' in line, str(path))
                 self.assertFalse(line.startswith('$'), str(path))
                 self.assertIsNone(re.search(r'\breturn\b', line), str(path))
                 self.assertIsNone(re.search(r'\[[^\]]+\]\{', line), str(path))

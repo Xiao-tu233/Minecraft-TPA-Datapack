@@ -16,6 +16,32 @@ function tpa:users/menu/append_entries
 function tpa:users/menu/append_entries
 function tpa:users/menu/append_entries
 
+# Preserve the five displayed UID slots per viewer for delayed button clicks.
+data remove storage tpa:tpa temp.users_ui
+data modify storage tpa:tpa temp.users_ui set value {slots: []}
+execute store result storage tpa:tpa temp.users_ui.owner int 1 run scoreboard players get @s tpa.uid
+execute if data storage tpa:tpa temp.users.menu_user_entries[0] run data modify storage tpa:tpa temp.users_ui.slots append from storage tpa:tpa temp.users.menu_user_entries[0]
+execute if data storage tpa:tpa temp.users.menu_user_entries[1] run data modify storage tpa:tpa temp.users_ui.slots append from storage tpa:tpa temp.users.menu_user_entries[1]
+execute if data storage tpa:tpa temp.users.menu_user_entries[2] run data modify storage tpa:tpa temp.users_ui.slots append from storage tpa:tpa temp.users.menu_user_entries[2]
+execute if data storage tpa:tpa temp.users.menu_user_entries[3] run data modify storage tpa:tpa temp.users_ui.slots append from storage tpa:tpa temp.users.menu_user_entries[3]
+execute if data storage tpa:tpa temp.users.menu_user_entries[4] run data modify storage tpa:tpa temp.users_ui.slots append from storage tpa:tpa temp.users.menu_user_entries[4]
+execute unless data storage tpa:tpa temp.users_ui.slots[0].missing run data modify storage tpa:tpa temp.users_ui.slots[0].record set from storage tpa:tpa temp.users.menu_user_entries[0]
+execute unless data storage tpa:tpa temp.users_ui.slots[1].missing run data modify storage tpa:tpa temp.users_ui.slots[1].record set from storage tpa:tpa temp.users.menu_user_entries[1]
+execute unless data storage tpa:tpa temp.users_ui.slots[2].missing run data modify storage tpa:tpa temp.users_ui.slots[2].record set from storage tpa:tpa temp.users.menu_user_entries[2]
+execute unless data storage tpa:tpa temp.users_ui.slots[3].missing run data modify storage tpa:tpa temp.users_ui.slots[3].record set from storage tpa:tpa temp.users.menu_user_entries[3]
+execute unless data storage tpa:tpa temp.users_ui.slots[4].missing run data modify storage tpa:tpa temp.users_ui.slots[4].record set from storage tpa:tpa temp.users.menu_user_entries[4]
+execute if data storage tpa:tpa temp.users_ui.slots[0].vacant run data modify storage tpa:tpa temp.users_ui.slots[0].record set value {vacant:1b}
+execute if data storage tpa:tpa temp.users_ui.slots[0].vacant run data modify storage tpa:tpa temp.users_ui.slots[0].record.uid set from storage tpa:tpa temp.users_ui.slots[0].uid
+execute if data storage tpa:tpa temp.users_ui.slots[1].vacant run data modify storage tpa:tpa temp.users_ui.slots[1].record set value {vacant:1b}
+execute if data storage tpa:tpa temp.users_ui.slots[1].vacant run data modify storage tpa:tpa temp.users_ui.slots[1].record.uid set from storage tpa:tpa temp.users_ui.slots[1].uid
+execute if data storage tpa:tpa temp.users_ui.slots[2].vacant run data modify storage tpa:tpa temp.users_ui.slots[2].record set value {vacant:1b}
+execute if data storage tpa:tpa temp.users_ui.slots[2].vacant run data modify storage tpa:tpa temp.users_ui.slots[2].record.uid set from storage tpa:tpa temp.users_ui.slots[2].uid
+execute if data storage tpa:tpa temp.users_ui.slots[3].vacant run data modify storage tpa:tpa temp.users_ui.slots[3].record set value {vacant:1b}
+execute if data storage tpa:tpa temp.users_ui.slots[3].vacant run data modify storage tpa:tpa temp.users_ui.slots[3].record.uid set from storage tpa:tpa temp.users_ui.slots[3].uid
+execute if data storage tpa:tpa temp.users_ui.slots[4].vacant run data modify storage tpa:tpa temp.users_ui.slots[4].record set value {vacant:1b}
+execute if data storage tpa:tpa temp.users_ui.slots[4].vacant run data modify storage tpa:tpa temp.users_ui.slots[4].record.uid set from storage tpa:tpa temp.users_ui.slots[4].uid
+function tpa:users/ui/save
+
 data remove storage tpa:tpa temp.output
 data remove storage tpa:tpa temp.output.menu
 data modify storage tpa:tpa temp.output.menu set value {type: "minecraft:multi_action", exit_action: {label: {translate: "gui.done"}, width: 200}, body: {type: "minecraft:plain_message", contents: []}, title: [{color: aqua}, {text: " (", color: "white"}, {color: "white"}, {text: "/", color: "gray"}, {color: "white"}, {text: ")", color: "white"}], pause: false, after_action: "close", columns: 6}
@@ -46,34 +72,39 @@ execute if score #users.page_empty tpa.variables matches 1 run function tpa:user
 data modify storage tpa:tpa temp.output.menu.actions set value [\
     {action: {type: "minecraft:copy_to_clipboard"}, slot_key: "name_slot_0"}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/copy_uuid/slot_0"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/set_name/slot_0"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uuid/slot_0"}},\
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uid/slot_0"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/remove/slot_0"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/register_new/slot_0"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/select_existed/slot_0"}}, \
     {action: {type: "minecraft:copy_to_clipboard"}, slot_key: "name_slot_1"}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/copy_uuid/slot_1"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/set_name/slot_1"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uuid/slot_1"}},\
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uid/slot_1"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/remove/slot_1"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/register_new/slot_1"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/select_existed/slot_1"}}, \
     {action: {type: "minecraft:copy_to_clipboard"}, slot_key: "name_slot_2"}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/copy_uuid/slot_2"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/set_name/slot_2"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uuid/slot_2"}},\
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uid/slot_2"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/remove/slot_2"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/register_new/slot_2"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/select_existed/slot_2"}}, \
     {action: {type: "minecraft:copy_to_clipboard"}, slot_key: "name_slot_3"}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/copy_uuid/slot_3"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/set_name/slot_3"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uuid/slot_3"}},\
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uid/slot_3"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/remove/slot_3"}},  \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/register_new/slot_3"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/select_existed/slot_3"}}, \
     {action: {type: "minecraft:copy_to_clipboard"}, slot_key: "name_slot_4"}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/copy_uuid/slot_4"}}, \
-        {action: {type: "minecraft:run_command", command: "/function tpa:users/set_name/slot_4"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uuid/slot_4"}},\
         {action: {type: "minecraft:run_command", command: "/function tpa:users/set_uid/slot_4"}}, \
         {action: {type: "minecraft:run_command", command: "/function tpa:users/remove/slot_4"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/register_new/slot_4"}}, \
+        {action: {type: "minecraft:run_command", command: "/function tpa:users/select_existed/slot_4"}}, \
     {label: ""}, \
     {action: {type: "minecraft:run_command", command: "/function tpa:users/page/previous"}, label: "", tooltip: ""}, \
     {label: ""}, \
