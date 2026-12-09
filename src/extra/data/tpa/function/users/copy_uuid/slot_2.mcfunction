@@ -1,3 +1,4 @@
-scoreboard players set #users.ui.slot tpa.variables 2
-scoreboard players set #users.ui.action tpa.variables 2
-execute if entity @s[type=minecraft:player] if score @s tpa.uid matches 1.. run function tpa:users/ui/select
+# Called by: (Player) Any OP, quoted by: tpa:users/menu
+
+scoreboard players set #users.copy_uuid.slot tpa.variables 2
+function tpa:users/copy_uuid

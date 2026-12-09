@@ -16,34 +16,8 @@ function tpa:users/menu/append_entries
 function tpa:users/menu/append_entries
 function tpa:users/menu/append_entries
 
-# Preserve the five displayed UID slots per viewer for delayed button clicks.
-data remove storage tpa:tpa temp.users_ui
-data modify storage tpa:tpa temp.users_ui set value {slots: []}
-execute store result storage tpa:tpa temp.users_ui.owner int 1 run scoreboard players get @s tpa.uid
-execute if data storage tpa:tpa temp.users.menu_user_entries[0] run data modify storage tpa:tpa temp.users_ui.slots append from storage tpa:tpa temp.users.menu_user_entries[0]
-execute if data storage tpa:tpa temp.users.menu_user_entries[1] run data modify storage tpa:tpa temp.users_ui.slots append from storage tpa:tpa temp.users.menu_user_entries[1]
-execute if data storage tpa:tpa temp.users.menu_user_entries[2] run data modify storage tpa:tpa temp.users_ui.slots append from storage tpa:tpa temp.users.menu_user_entries[2]
-execute if data storage tpa:tpa temp.users.menu_user_entries[3] run data modify storage tpa:tpa temp.users_ui.slots append from storage tpa:tpa temp.users.menu_user_entries[3]
-execute if data storage tpa:tpa temp.users.menu_user_entries[4] run data modify storage tpa:tpa temp.users_ui.slots append from storage tpa:tpa temp.users.menu_user_entries[4]
-execute unless data storage tpa:tpa temp.users_ui.slots[0].missing run data modify storage tpa:tpa temp.users_ui.slots[0].record set from storage tpa:tpa temp.users.menu_user_entries[0]
-execute unless data storage tpa:tpa temp.users_ui.slots[1].missing run data modify storage tpa:tpa temp.users_ui.slots[1].record set from storage tpa:tpa temp.users.menu_user_entries[1]
-execute unless data storage tpa:tpa temp.users_ui.slots[2].missing run data modify storage tpa:tpa temp.users_ui.slots[2].record set from storage tpa:tpa temp.users.menu_user_entries[2]
-execute unless data storage tpa:tpa temp.users_ui.slots[3].missing run data modify storage tpa:tpa temp.users_ui.slots[3].record set from storage tpa:tpa temp.users.menu_user_entries[3]
-execute unless data storage tpa:tpa temp.users_ui.slots[4].missing run data modify storage tpa:tpa temp.users_ui.slots[4].record set from storage tpa:tpa temp.users.menu_user_entries[4]
-execute if data storage tpa:tpa temp.users_ui.slots[0].vacant run data modify storage tpa:tpa temp.users_ui.slots[0].record set value {vacant:1b}
-execute if data storage tpa:tpa temp.users_ui.slots[0].vacant run data modify storage tpa:tpa temp.users_ui.slots[0].record.uid set from storage tpa:tpa temp.users_ui.slots[0].uid
-execute if data storage tpa:tpa temp.users_ui.slots[1].vacant run data modify storage tpa:tpa temp.users_ui.slots[1].record set value {vacant:1b}
-execute if data storage tpa:tpa temp.users_ui.slots[1].vacant run data modify storage tpa:tpa temp.users_ui.slots[1].record.uid set from storage tpa:tpa temp.users_ui.slots[1].uid
-execute if data storage tpa:tpa temp.users_ui.slots[2].vacant run data modify storage tpa:tpa temp.users_ui.slots[2].record set value {vacant:1b}
-execute if data storage tpa:tpa temp.users_ui.slots[2].vacant run data modify storage tpa:tpa temp.users_ui.slots[2].record.uid set from storage tpa:tpa temp.users_ui.slots[2].uid
-execute if data storage tpa:tpa temp.users_ui.slots[3].vacant run data modify storage tpa:tpa temp.users_ui.slots[3].record set value {vacant:1b}
-execute if data storage tpa:tpa temp.users_ui.slots[3].vacant run data modify storage tpa:tpa temp.users_ui.slots[3].record.uid set from storage tpa:tpa temp.users_ui.slots[3].uid
-execute if data storage tpa:tpa temp.users_ui.slots[4].vacant run data modify storage tpa:tpa temp.users_ui.slots[4].record set value {vacant:1b}
-execute if data storage tpa:tpa temp.users_ui.slots[4].vacant run data modify storage tpa:tpa temp.users_ui.slots[4].record.uid set from storage tpa:tpa temp.users_ui.slots[4].uid
-function tpa:users/ui/save
 
 data remove storage tpa:tpa temp.output
-data remove storage tpa:tpa temp.output.menu
 data modify storage tpa:tpa temp.output.menu set value {type: "minecraft:multi_action", exit_action: {label: {translate: "gui.done"}, width: 200}, body: {type: "minecraft:plain_message", contents: []}, title: [{color: aqua}, {text: " (", color: "white"}, {color: "white"}, {text: "/", color: "gray"}, {color: "white"}, {text: ")", color: "white"}], pause: false, after_action: "close", columns: 6}
 
 # Title

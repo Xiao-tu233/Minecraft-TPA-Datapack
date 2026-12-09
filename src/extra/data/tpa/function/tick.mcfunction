@@ -11,8 +11,8 @@ scoreboard players add @a tpa.is_online 0
 execute as @p[scores={tpa.is_online=0}] run function tpa:on_join
 
 execute if entity @p[scores={tpa.is_online=0}] run return run scoreboard players set #if_skip_tick tpa.variables 1
-execute if data storage tpa:tpa temp.users_mailbox run function tpa:users/edit/poll
- 
+execute if data storage tpa:tpa temp.input.value run function tpa:input/capture_value
+
 # Update player online state
 execute store result score #current_players tpa.variables if entity @a
 execute unless score #current_players tpa.variables = #total_players tpa.variables run function tpa:tick/sync_online_state
