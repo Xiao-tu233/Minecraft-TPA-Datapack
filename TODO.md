@@ -425,6 +425,8 @@ Project To-do lists:
    - reload 后 UI/输入状态清理与长期 rid 计数保留
    - 在各目标版本检查 trigger、文本组件、dialog 及输入兼容性
 
+- [ ] 对于部分语言 会对人物添加前/后缀 例如日语中的「さん」后缀 应当在输出时同样携带原本用户名中带有的点击事件和悬停事件
+
 ## Long-term Research (“哪些东西需要长期探索？”)
 - [ ] Chest menu
 - [ ] Add a snowball menu
