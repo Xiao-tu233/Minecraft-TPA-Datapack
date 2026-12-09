@@ -1,0 +1,10 @@
+{
+    "type": "notice",
+    "exit_action": {
+        "label": {
+            "translate": "gui.continue"
+        },
+        "width": 200
+    },
+    "title": ""
+}
