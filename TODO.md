@@ -340,40 +340,47 @@ Project To-do lists:
    - 对话框通过 inputs + dynamic_action 写入缓存
    - 聊天栏通过 suggest command 提示写入相同的公共输入邮箱 temp.input.value
    - 写入缓存不直接修改 Warp 等业务数据；确认写入才应用修改
-   - 使用一个共享输入邮箱，以及按玩家独立保存的编辑会话和冻结草稿
-   - input_receiver 保存当前接收输入的玩家 UID 和编辑会话编号
-   - 每份编辑会话保存：
-      - owner_uid、session_id
-      - operation、目标类型及目标 rid、编辑字段
-      - 等待输入/草稿已生成/已结束等状态
-      - draft、是否已有草稿等信息
+   - 使用一个共享输入邮箱，以及按玩家独立保存的当前菜单按钮快照
+   - temp.input 只保存三个值：
+      - value：待捕获的输入值
+      - editor：当前预期接收输入的玩家 UID
+      - locked：是否已经捕获过输入；上锁后不再监听 value
+   - 每名玩家的菜单快照保存 uid 和最多 50 个 buttons；按钮记录操作类型及其参数
+   - 需要输入的按钮在自身记录中保存 value、has_draft 等草稿状态，不另建输入会话编号
+   - 按钮参数可以保存目标类型、目标 rid 和编辑字段；rid 是业务记录定位值，不属于输入邮箱
+   - 例如 users 名称编辑菜单可保存：
+      - menu: [{uid: 12, buttons: [{}, {users: {name: {uid: 14, value: "", has_draft: 0b}}}, {users: {abort: {}}}]}]
+   - 触发按钮后先取得当前玩家对应的 buttons[slot]，再按已知的按钮路径匹配操作；不执行动态拼接的命令字符串
    - 打开编辑菜单时：
-      - 为该玩家开始新编辑会话，放弃其上一份未确认草稿
-      - 固定本次编辑的目标 rid 和字段
+      - 重建该玩家的当前菜单按钮快照，放弃其上一份未确认草稿
+      - 固定本次按钮的目标 rid、字段和输入写入路径
       - 清理公共邮箱中的残留值
-      - 将 input_receiver 切换为本会话
+      - 如果 editor 已指向其他玩家，提示原输入者输入入口已被接管
+      - 将 editor 切换为当前玩家 UID，并将 locked 设为 0b
    - 检查到有效输入后：
-      - 将值复制到接收者本次会话的独立草稿
-      - 冻结草稿，只允许捕获一次有效输入
+      - 根据 editor 找到该玩家当前菜单中等待输入的按钮
+      - 将 value 移入该按钮的草稿字段并设置 has_draft: 1b
+      - 冻结该按钮草稿，只允许捕获一次有效输入
       - 通知该玩家目标、字段和具体草稿内容，提示确认或放弃
+      - 将 locked 设为 1b 并清理公共 value
       - 清理公共邮箱；后续写入不改变已经冻结的草稿
    - “第一次有效输入”指第一次被处理函数检查并接受的输入
       - 不承诺捕获实际发生的第一条写入命令
       - 多次写入发生在检查之前时，只能观察到最后留下的值
       - 公共邮箱不提供真实写入者身份，编辑者需要核对生成的草稿
    - 确认写入时：
-      - 校验当前执行者是否为该编辑会话的 owner_uid
-      - 校验会话仍有效、已有草稿、内容合法、目标 rid 仍存在
-      - 只从冻结草稿读取值，不读取公共邮箱中的实时值
-      - 不要求当前执行者等于全局 input_receiver，避免其他玩家接管输入后阻止原玩家确认
+      - 校验当前执行者是否为按钮快照的 uid
+      - 校验按钮仍存在、has_draft 已设置、内容合法、目标 rid 仍存在
+      - 只从按钮的冻结草稿读取值，不读取公共邮箱中的实时 value
+      - 不要求当前执行者仍是 editor，避免其他玩家接管输入后阻止原玩家确认
    - 其他玩家打开编辑菜单可以接管公共输入入口
-      - 未生成草稿的旧会话停止接收，需要原玩家重新打开
-      - 已冻结的其他玩家草稿继续保留，允许各自独立确认
-   - 确认或放弃只清理自己的编辑会话
-      - 只有 input_receiver 仍指向自己的本次会话时，才同时清理公共输入入口
-      - 不得清掉其他玩家正在接收的输入
+      - 未生成草稿的旧菜单输入按钮停止接收，需要原玩家重新打开编辑菜单
+      - 已冻结的其他玩家按钮草稿继续保留，允许各自独立确认
+   - 确认或放弃只清理自己的按钮草稿和当前菜单快照
+      - 只有 editor 仍指向自己时，才同时清理公共 value、editor 和 locked
+      - 不得清掉其他玩家当前正在接收的输入
    - 修改同一条记录时采用后确认者生效，不额外加入 revision 冲突拦截
-   - reload 可作为放弃未完成输入会话、清理输入状态的兜底，但不得重置 rid 分配计数
+   - reload 可作为清理 temp.input 和玩家当前菜单快照的兜底，但不得重置 rid 分配计数
 - [ ] copy_to_clipboard操作类型根据版本如此操作:
    - 1.13-1.20.1 不提供动态的copy_to_clipboard操作
    - 1.20.2-1.21.4 菜单中的操作则给出二级菜单 该菜单使用宏函数填入数值
@@ -381,9 +388,9 @@ Project To-do lists:
      ex. 预期效果为标签文本是 temp.test.input 剪切板文本为 temp.test.clipboard
      ```mcfunction
      #> (function) tpa:test/input_handler
-     data modify storage tpa:tpa temp.output.menu.actions[{slot_key:"test"}].chatbar_label.click_event.action set value "copy_to_clipboard"
-     data modify storage tpa:tpa temp.output.menu.actions[{slot_key:"test"}].chatbar_label.text set from storage tpa:tpa temp.test.input
-     data modify storage tpa:tpa temp.output.menu.actions[{slot_key:"test"}].chatbar_label.click_event.value set from storage tpa:tpa temp.test.input
+     data modify storage tpa:tpa temp.output.menu.actions[{slot_key:"test"}].chatbar_clickevent.click_event.action set value "copy_to_clipboard"
+     data modify storage tpa:tpa temp.output.menu.actions[{slot_key:"test"}].chatbar_clickevent.text set value ""
+     data modify storage tpa:tpa temp.output.menu.actions[{slot_key:"test"}].chatbar_clickevent.click_event.value set from storage tpa:tpa temp.test.input
      # ... 其他字段定义
      ```
 
@@ -391,7 +398,7 @@ Project To-do lists:
      #> (function) tpa:output/menu
      ...
      # 省略了其他的无关组件, 注意外部不允许定义其他click_event否则会覆盖原有动态click_event
-     tellraw @s [..., {interpret: true, storage: 'tpa:tpa', nbt: 'temp.ouptut.menu.actions[{slot_key:"test"}].chatbar_label', hover_event: {...}}, ...]
+     tellraw @s [..., {interpret: true, storage: 'tpa:tpa', nbt: 'temp.output.menu.actions[{slot_key:"test"}].chatbar_chatbar', hover_event: {...}, extra: [...]}, ...]
      ...
      ```
    - 1.21.6- 聊天栏行为与1.21.5一致 对话框菜单则直接将 actions[].action.value 赋值需要复制的内容
