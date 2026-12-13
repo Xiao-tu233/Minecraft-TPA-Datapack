@@ -8,6 +8,18 @@ languages:
       source: "用户管理菜单"
       status: missing_key
       translation: null
+    users_copy_name_menu_title:
+      source: "复制玩家用户名"
+      status: missing_key
+      translation: null
+    users_copy_name_button:
+      source: "§e复制用户名"
+      status: missing_key
+      translation: null
+    users_copy_name_button_hoverevent:
+      source: "§b复制上级菜单所提供的玩家用户名"
+      status: missing_key
+      translation: null
     users_copy_uuid_menu_title:
       source: "复制UUID"
       status: missing_key
@@ -119,6 +131,18 @@ languages:
   ko_kr:
     users_dialog_title:
       source: "用户管理菜单"
+      status: missing_key
+      translation: null
+    users_copy_name_menu_title:
+      source: "复制玩家用户名"
+      status: missing_key
+      translation: null
+    users_copy_name_button:
+      source: "§e复制用户名"
+      status: missing_key
+      translation: null
+    users_copy_name_button_hoverevent:
+      source: "§b复制上级菜单所提供的玩家用户名"
       status: missing_key
       translation: null
     users_copy_uuid_menu_title:
@@ -234,6 +258,18 @@ languages:
       source: "用户管理菜单"
       status: missing_key
       translation: null
+    users_copy_name_menu_title:
+      source: "复制玩家用户名"
+      status: missing_key
+      translation: null
+    users_copy_name_button:
+      source: "§e复制用户名"
+      status: missing_key
+      translation: null
+    users_copy_name_button_hoverevent:
+      source: "§b复制上级菜单所提供的玩家用户名"
+      status: missing_key
+      translation: null
     users_copy_uuid_menu_title:
       source: "复制UUID"
       status: missing_key
@@ -347,6 +383,18 @@ languages:
       source: "用户管理菜单"
       status: missing_key
       translation: null
+    users_copy_name_menu_title:
+      source: "复制玩家用户名"
+      status: missing_key
+      translation: null
+    users_copy_name_button:
+      source: "§e复制用户名"
+      status: missing_key
+      translation: null
+    users_copy_name_button_hoverevent:
+      source: "§b复制上级菜单所提供的玩家用户名"
+      status: missing_key
+      translation: null
     users_copy_uuid_menu_title:
       source: "复制UUID"
       status: missing_key
@@ -456,6 +504,18 @@ languages:
       status: missing_key
       translation: null
   en_us:
+    users_copy_name_menu_title:
+      source: "复制玩家用户名"
+      status: missing_key
+      translation: null
+    users_copy_name_button:
+      source: "§e复制用户名"
+      status: missing_key
+      translation: null
+    users_copy_name_button_hoverevent:
+      source: "§b复制上级菜单所提供的玩家用户名"
+      status: missing_key
+      translation: null
     users_copy_uuid_menu_title:
       source: "复制UUID"
       status: missing_key

@@ -48,10 +48,7 @@ data modify storage tpa:tpa temp.output.menu.actions[0].tooltip set from storage
 data modify storage tpa:tpa temp.output.menu.actions[1].tooltip set from storage tpa:tpa loaded_lang.users_copy_uuid_button_msblo_hoverevent
 data modify storage tpa:tpa temp.output.menu.actions[2].tooltip set from storage tpa:tpa loaded_lang.users_copy_uuid_button_lsbhi_hoverevent
 data modify storage tpa:tpa temp.output.menu.actions[3].tooltip set from storage tpa:tpa loaded_lang.users_copy_uuid_button_lsblo_hoverevent
-data modify storage tpa:tpa temp.output.menu.actions[0].brackets set from storage tpa:tpa temp.output_components.button_brackets.normal
-data modify storage tpa:tpa temp.output.menu.actions[1].brackets set from storage tpa:tpa temp.output_components.button_brackets.normal
-data modify storage tpa:tpa temp.output.menu.actions[2].brackets set from storage tpa:tpa temp.output_components.button_brackets.normal
-data modify storage tpa:tpa temp.output.menu.actions[3].brackets set from storage tpa:tpa temp.output_components.button_brackets.normal
+data modify storage tpa:tpa temp.output.menu.actions[].brackets set from storage tpa:tpa temp.output_components.button_brackets.normal
 data modify storage tpa:tpa temp.output.menu.actions[].space set value " "
 
 data modify storage tpa:tpa temp.output.menu.actions[].chatbar_clickevent set value {text: "", click_event: {action: "copy_to_clipboard"}}
