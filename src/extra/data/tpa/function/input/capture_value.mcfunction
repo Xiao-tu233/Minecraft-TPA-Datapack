@@ -4,11 +4,8 @@
 execute store result score #input.editor tpa.variables run data get storage tpa:tpa temp.input.editor
 execute as @a if score #input.editor tpa.variables = @s tpa.uid run tag @s add tpa.input.editor
 
-execute if entity @p[tag=tpa.input.editor] run function tpa:input/capture_value/editor_online
-execute if entity @p[tag=tpa.input.editor] run function tpa:input/capture_value/editor_offline
-
-execute if data storage tpa:tpa temp.input{locked:1b} run function tpa:input/capture_value/locked
-execute unless data storage tpa:tpa temp.input{locked:1b} run function tpa:input/capture_value/available
+execute as @p[tag=tpa.input.editor] run function tpa:input/capture_value/editor_online
+execute unless entity @p[tag=tpa.input.editor] run function tpa:input/capture_value/editor_offline
 
 data remove storage tpa:tpa temp.input.value
 tag @a remove tpa.input.editor

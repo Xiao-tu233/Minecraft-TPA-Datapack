@@ -4,7 +4,7 @@ tag @s add self
 data remove storage tpa:tpa temp.text
 data remove storage tpa:tpa temp.name
 
-execute unless entity @n[type=minecraft:text_display,tag=tpa.text_display] run say entity doesn't exist
+execute unless entity @n[type=minecraft:text_display,tag=tpa.text_display] if score #debug_mode tpa.config matches 1 run tellraw @a ["[§bTPA§r] §6 Debug§r:  Text Displayer Entity not found. Please try to reload the datapack. "]
 
 data modify entity @n[type=minecraft:text_display,tag=tpa.text_display] text set value {selector:"@p[tag=self]"}
 
