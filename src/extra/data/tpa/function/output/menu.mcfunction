@@ -10,7 +10,8 @@ scoreboard players operation #output.lines tpa.variables /= #output.columns tpa.
 scoreboard players add #output.lines tpa.variables 1
 
 execute if data storage tpa:tpa temp.output.menu.chatbar_title run tellraw @s [{interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.chatbar_title"}]
-execute if data storage tpa:tpa temp.output.menu.body run tellraw @s [{interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.body.contents"}, "\n"]
+execute if data storage tpa:tpa temp.output.menu.chatbar_body run tellraw @s [{interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.chatbar_body.contents"}, "\n"]
+execute unless data storage tpa:tpa temp.output.menu.chatbar_body if data storage tpa:tpa temp.output.menu.body run tellraw @s [{interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.body.contents"}, "\n"]
 execute if score #output.lines tpa.variables matches 1.. run function tpa:output/menu/line_1
 execute if score #output.lines tpa.variables matches 2.. run function tpa:output/menu/line_2
 execute if score #output.lines tpa.variables matches 3.. run function tpa:output/menu/line_3
@@ -39,6 +40,7 @@ data remove storage tpa:tpa temp.output.menu.actions[].brackets
 data remove storage tpa:tpa temp.output.menu.actions[].chatbar_label
 data remove storage tpa:tpa temp.output.menu.actions[].slot_key
 data remove storage tpa:tpa temp.output.menu.actions[].chatbar_clickevent
+data remove storage tpa:tpa temp.output.menu.chatbar_body
 data remove storage tpa:tpa temp.output.menu.chatbar_title
 data modify storage tpa:tpa temp.args.dialog set from storage tpa:tpa temp.output.menu
 function tpa:util/dialog with storage tpa:tpa temp.args
