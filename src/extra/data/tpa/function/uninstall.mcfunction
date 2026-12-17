@@ -76,6 +76,7 @@ data remove storage tpa:tpa warp
 data remove storage tpa:tpa option
 data remove storage tpa:tpa loaded_language
 data remove storage tpa:tpa lang
+data remove storage tpa:tpa menu
 
 data remove storage tpa:tpa requests
 data remove storage tpa:tpa request_selector

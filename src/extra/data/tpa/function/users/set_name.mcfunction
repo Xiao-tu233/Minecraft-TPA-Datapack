@@ -14,7 +14,15 @@ scoreboard players operation #users.index tpa.variables += #users.page.offset tp
 execute store result storage tpa:tpa temp.users.input.uid int 1 run scoreboard players get #users.index tpa.variables
 function tpa:users/get
 
+scoreboard players operation #menu.uid tpa.variables = @s tpa.uid
+function tpa:menu/mark
+
+execute unless data storage tpa:tpa menu[{marked:1b}] run function tpa:menu/create
+data modify storage tpa:tpa menu[{marked:1b}].buttons set value {input: {receiving: 1b}}
+data remove storage tpa:tpa menu[{marked:1b}].marked
+
 function tpa:load_lang
+
 
 data remove storage tpa:tpa temp.output
 data modify storage tpa:tpa temp.output.menu set value {type: "minecraft:multi_action", exit_action: {label: {translate: "gui.done"}, width: 200, action: {type: "show_dialog", dialog: "tpa:exit_dialog"}}, title: "", pause: false, after_action: "none", columns: 4, body: {type: "minecraft:plain_message", contents: []}, actions: []}
