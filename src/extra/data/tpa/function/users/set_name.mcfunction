@@ -18,7 +18,8 @@ scoreboard players operation #menu.uid tpa.variables = @s tpa.uid
 function tpa:menu/mark
 
 execute unless data storage tpa:tpa menu[{marked:1b}] run function tpa:menu/create
-data modify storage tpa:tpa menu[{marked:1b}].buttons set value {input: {receiving: 1b}}
+data modify storage tpa:tpa menu[{marked:1b}].buttons set value [{input:1b}, {operation: {users: {set_name: {}}}}, {operation: {input: {abort: 1b}}}]
+
 data remove storage tpa:tpa menu[{marked:1b}].marked
 
 function tpa:load_lang

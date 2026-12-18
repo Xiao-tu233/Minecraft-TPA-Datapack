@@ -1,11 +1,8 @@
 # Parent function: tpa:tick
 # Captures value from the public mailbox tpa:tpa temp.input.value
+execute unless data storage tpa:tpa temp.input.editor if score #debug_mode tpa.config matches 1 run tellraw @a \
+    {translate: "[§bTPA§r] §6Debug§r: Input value captured while no editor is active: %s ", with: [{storage: "tpa:tpa", nbt: "temp.input.value"}]}
 
-execute store result score #input.editor tpa.variables run data get storage tpa:tpa temp.input.editor
-execute as @a if score #input.editor tpa.variables = @s tpa.uid run tag @s add tpa.input.editor
-
-execute as @p[tag=tpa.input.editor] run function tpa:input/capture_value/editor_online
-execute unless entity @p[tag=tpa.input.editor] run function tpa:input/capture_value/editor_offline
+execute if data storage tpa:tpa temp.input.editor run function tpa:input/capture_value/listening
 
 data remove storage tpa:tpa temp.input.value
-tag @a remove tpa.input.editor

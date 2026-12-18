@@ -423,7 +423,6 @@ update_step5_hoverevent: Click to load the datapack
 update_step5_rightpart: ' If unknown scoreboard items appear, please start from step 3. This may be caused by incorrect version
   or unknown issues. For other issues, please consult Xiao_tu233.'
 update_nextstep: §b[Next step]
-users_name_hoverevent: "§bClick to copy the player's in-game name"
 users_button_copy_uuid: "§eCopy UUID"
 users_button_copy_uuid_hoverevent: "§bClick to open the copy menu for the user's Universally Unique Identifier (UUID)"
 users_button_set_name: "§aSet Name"
@@ -442,6 +441,7 @@ users_dialog_title: Users Mangagement Menu
 users_chatbar_title: '------------ %s ------------'
 users_empty_slot: "Empty slot"
 users_empty_slot_hoverevent: "§bThis is an empty user slot"
+users_name_hoverevent: "§bClick to copy the player's in-game name"
 users_selector_index: User %1$s of %2$s Slots
 users_selector_page_empty: A total of %s User slots; no user is available on this page
 warp_button_add: §aCreate new Warp§r

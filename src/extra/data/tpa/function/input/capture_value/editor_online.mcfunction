@@ -1,4 +1,4 @@
-# Parent function: tpa:input/capture_value
+# Parent function: tpa:input/capture_value/listening
 
 function tpa:load_lang
 

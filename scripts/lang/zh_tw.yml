@@ -394,7 +394,6 @@ update_step5_button: §b[載入]
 update_step5_hoverevent: 點擊載入資料包
 update_step5_rightpart: ' 如果出現未知的計分項 請從第3步開始檢查 這可能是由資料包安裝版本不正確或未知不正確所導致的 其他問題請洽詢Xiao_tu233'
 update_nextstep: §b[下一步]
-users_name_hoverevent: "§b點擊複製玩家遊戲名稱"
 users_button_copy_uuid: "§e複製 UUID"
 users_button_copy_uuid_hoverevent: "§b點擊開啟使用者通用唯一識別碼(UUID)的複製選單"
 users_button_set_name: "§a設定名稱"
@@ -412,6 +411,7 @@ users_button_remove_hoverevent: "§b點擊移除此使用者欄位的對應使�
 users_chatbar_title: '------------ %s ------------'
 users_empty_slot: "空欄位"
 users_empty_slot_hoverevent: "§b這是空的使用者欄位"
+users_name_hoverevent: "§b點擊複製玩家遊戲名稱"
 warp_button_add: '[§a新增傳送點§r]'
 warp_button_add_hoverevent: §b點擊在當前位置新增一個公共傳送點
 warp_button_apply: '[§a應用§r]'

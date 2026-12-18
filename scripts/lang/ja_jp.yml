@@ -364,13 +364,13 @@ tpa_menu_refresh: §6TPAメニュー更新§r
 tpa_menu_refresh_hoverevent: §bクリックしてTPAメニューを更新または再呼出
 tpa_menu_search_id_button: §bプレイヤー検索§r
 tpa_menu_search_id_button_hoverevent: §bクリックしてチャット欄キーボードを呼出しユーザー名検索
-tpa_menu_title: '下はプレイヤーデータパックIDとゲーム内ユーザー名、IDをクリックして他のプレイヤー§lにテレポートリクエスト§r: {'
+tpa_menu_title: '下はプレイヤーデータパックIDとゲーム内ユーザー名、IDをクリックして他のプレイヤー§lにテレポートリクエスト§r: '
 tpa_menu_tpaheremenu_button: §bここにテレポートメニュー§r
 tpa_menu_tpaheremenu_button_hoverevent: §bクリックしてここにテレポートメニューを開く
 tpa_menu_tpamenu_button: §bテレポートメニュー§r
 tpa_menu_tpamenu_button_hoverevent: §bクリックしてテレポートメニューを開く
 tpa_menu_you: 自分の
-tpahere_menu_title: '下はプレイヤーデータパックIDとゲーム内ユーザー名、IDをクリックして他のプレイヤー§lにあなた§rをテレポートリクエスト: {'
+tpahere_menu_title: '下はプレイヤーデータパックIDとゲーム内ユーザー名、IDをクリックして他のプレイヤー§lにあなた§rをテレポートリクエスト: '
 uninstall_done: §aデータパックのアンインストールと無効化に成功しました。§r完全に削除するにはデータパック本体をフォルダーから削除してください。再度有効化する場合は右側のボタンをクリックしてください：
 uninstall_enable_folder_button: 有効化1
 uninstall_enable_folder_button_hoverevent: フォルダー版のデータパック（存在する場合）を有効化する
@@ -394,7 +394,6 @@ update_step5_button: §b[ロード]
 update_step5_hoverevent: クリックしてデータパックをロード
 update_step5_rightpart: ' 不明なスコア項目が表示された場合はステップ3から確認してください。これはデータパックのインストールバージョンの不一致や不明な値が原因です。その他の問題は Xiao_tu233 に問い合わせてください'
 update_nextstep: §b[次へ]
-users_name_hoverevent: "§bクリックしてプレイヤー名をコピー"
 users_button_copy_uuid: "§eUUIDをコピー"
 users_button_copy_uuid_hoverevent: "§bクリックしてユーザーのUUIDをコピーするメニューを開く"
 users_button_set_name: "§a名前を設定"
@@ -412,6 +411,7 @@ users_button_remove_hoverevent: "§bクリックしてこのユーザースロ�
 users_chatbar_title: '------------ %s ------------'
 users_empty_slot: "空きスロット"
 users_empty_slot_hoverevent: "§bこれは空のユーザースロットです"
+users_name_hoverevent: "§bクリックしてプレイヤー名をコピー"
 warp_button_add: '§a新しいワープ§r'
 warp_button_add_hoverevent: §bクリックして現在位置に新しいワープを作成
 warp_button_apply: '§a適用§r'

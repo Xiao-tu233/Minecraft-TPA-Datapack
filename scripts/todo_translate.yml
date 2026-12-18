@@ -21,11 +21,19 @@ languages:
       status: missing_key
       translation: null
     input_editor_offline:
-      source: "正在编辑的玩家「%s」已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
+      source: "正在编辑的玩家%s已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
       status: missing_key
       translation: null
     input_locked:
       source: "你有一份未应用的草稿. 本次输入未覆盖它; 如需重新输入, 请重新打开编辑菜单"
+      status: missing_key
+      translation: null
+    users_button_abort_hoverevent:
+      source: "§b点击舍弃更改并退出用户名设置菜单"
+      status: missing_key
+      translation: null
+    users_button_apply_hoverevent:
+      source: "§b点击应用写入的用户名"
       status: missing_key
       translation: null
     users_dialog_title:
@@ -125,7 +133,7 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
-      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.      你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
+      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.\n你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
         set value \"预期的用户名\" 的指令"
       status: missing_key
       translation: null
@@ -183,11 +191,19 @@ languages:
       status: missing_key
       translation: null
     input_editor_offline:
-      source: "正在编辑的玩家「%s」已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
+      source: "正在编辑的玩家%s已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
       status: missing_key
       translation: null
     input_locked:
       source: "你有一份未应用的草稿. 本次输入未覆盖它; 如需重新输入, 请重新打开编辑菜单"
+      status: missing_key
+      translation: null
+    users_button_abort_hoverevent:
+      source: "§b点击舍弃更改并退出用户名设置菜单"
+      status: missing_key
+      translation: null
+    users_button_apply_hoverevent:
+      source: "§b点击应用写入的用户名"
       status: missing_key
       translation: null
     users_dialog_title:
@@ -287,7 +303,7 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
-      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.      你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
+      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.\n你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
         set value \"预期的用户名\" 的指令"
       status: missing_key
       translation: null
@@ -345,11 +361,19 @@ languages:
       status: missing_key
       translation: null
     input_editor_offline:
-      source: "正在编辑的玩家「%s」已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
+      source: "正在编辑的玩家%s已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
       status: missing_key
       translation: null
     input_locked:
       source: "你有一份未应用的草稿. 本次输入未覆盖它; 如需重新输入, 请重新打开编辑菜单"
+      status: missing_key
+      translation: null
+    users_button_abort_hoverevent:
+      source: "§b点击舍弃更改并退出用户名设置菜单"
+      status: missing_key
+      translation: null
+    users_button_apply_hoverevent:
+      source: "§b点击应用写入的用户名"
       status: missing_key
       translation: null
     users_dialog_title:
@@ -449,7 +473,7 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
-      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.      你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
+      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.\n你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
         set value \"预期的用户名\" 的指令"
       status: missing_key
       translation: null
@@ -507,11 +531,19 @@ languages:
       status: missing_key
       translation: null
     input_editor_offline:
-      source: "正在编辑的玩家「%s」已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
+      source: "正在编辑的玩家%s已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
       status: missing_key
       translation: null
     input_locked:
       source: "你有一份未应用的草稿. 本次输入未覆盖它; 如需重新输入, 请重新打开编辑菜单"
+      status: missing_key
+      translation: null
+    users_button_abort_hoverevent:
+      source: "§b点击舍弃更改并退出用户名设置菜单"
+      status: missing_key
+      translation: null
+    users_button_apply_hoverevent:
+      source: "§b点击应用写入的用户名"
       status: missing_key
       translation: null
     users_dialog_title:
@@ -611,7 +643,7 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
-      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.      你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
+      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.\n你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
         set value \"预期的用户名\" 的指令"
       status: missing_key
       translation: null
@@ -669,11 +701,19 @@ languages:
       status: missing_key
       translation: null
     input_editor_offline:
-      source: "正在编辑的玩家「%s」已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
+      source: "正在编辑的玩家%s已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
       status: missing_key
       translation: null
     input_locked:
       source: "你有一份未应用的草稿. 本次输入未覆盖它; 如需重新输入, 请重新打开编辑菜单"
+      status: missing_key
+      translation: null
+    users_button_abort_hoverevent:
+      source: "§b点击舍弃更改并退出用户名设置菜单"
+      status: missing_key
+      translation: null
+    users_button_apply_hoverevent:
+      source: "§b点击应用写入的用户名"
       status: missing_key
       translation: null
     users_copy_name_menu_title:
@@ -761,7 +801,7 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
-      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.      你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
+      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.\n你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
         set value \"预期的用户名\" 的指令"
       status: missing_key
       translation: null
