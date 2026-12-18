@@ -124,6 +124,10 @@ languages:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
       status: missing_key
       translation: null
+    users_set_name_button:
+      source: "§b输入名字"
+      status: missing_key
+      translation: null
     users_set_name_menu_title:
       source: "设置玩家用户名"
       status: missing_key
@@ -133,8 +137,9 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
-      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.\n你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
-        set value \"预期的用户名\" 的指令"
+      source: >-
+        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再点击「应用」完成更改。
+        命令示例：/data modify storage tpa:tpa temp.input.value set value "预期的用户名"
       status: missing_key
       translation: null
     users_edit_uuid_array_input:
@@ -294,6 +299,10 @@ languages:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
       status: missing_key
       translation: null
+    users_set_name_button:
+      source: "§b输入名字"
+      status: missing_key
+      translation: null
     users_set_name_menu_title:
       source: "设置玩家用户名"
       status: missing_key
@@ -303,8 +312,9 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
-      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.\n你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
-        set value \"预期的用户名\" 的指令"
+      source: >-
+        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再点击「应用」完成更改。
+        命令示例：/data modify storage tpa:tpa temp.input.value set value "预期的用户名"
       status: missing_key
       translation: null
     users_edit_uuid_array_input:
@@ -464,6 +474,10 @@ languages:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
       status: missing_key
       translation: null
+    users_set_name_button:
+      source: "§b输入名字"
+      status: missing_key
+      translation: null
     users_set_name_menu_title:
       source: "设置玩家用户名"
       status: missing_key
@@ -473,8 +487,9 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
-      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.\n你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
-        set value \"预期的用户名\" 的指令"
+      source: >-
+        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再点击「应用」完成更改。
+        命令示例：/data modify storage tpa:tpa temp.input.value set value "预期的用户名"
       status: missing_key
       translation: null
     users_edit_uuid_array_input:
@@ -634,6 +649,10 @@ languages:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
       status: missing_key
       translation: null
+    users_set_name_button:
+      source: "§b输入名字"
+      status: missing_key
+      translation: null
     users_set_name_menu_title:
       source: "设置玩家用户名"
       status: missing_key
@@ -643,8 +662,9 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
-      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.\n你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
-        set value \"预期的用户名\" 的指令"
+      source: >-
+        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再点击「应用」完成更改。
+        命令示例：/data modify storage tpa:tpa temp.input.value set value "预期的用户名"
       status: missing_key
       translation: null
     users_edit_uuid_array_input:
@@ -792,6 +812,10 @@ languages:
       source: "§c这是最后一页"
       status: missing_key
       translation: null
+    users_set_name_button:
+      source: "§b输入名字"
+      status: missing_key
+      translation: null
     users_set_name_menu_title:
       source: "设置玩家用户名"
       status: missing_key
@@ -801,8 +825,9 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
-      source: "你正在更改%s的用户名, 请在点击「输入名字」后, 在聊天栏中的引号中补全用户名. 之后, 点击「应用」来完成更改.\n你应该将指令补全为类似于 /data modify storage tpa:tpa temp.input.value
-        set value \"预期的用户名\" 的指令"
+      source: >-
+        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再点击「应用」完成更改。
+        命令示例：/data modify storage tpa:tpa temp.input.value set value "预期的用户名"
       status: missing_key
       translation: null
     users_edit_uuid_array_input:

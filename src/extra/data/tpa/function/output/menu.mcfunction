@@ -3,6 +3,9 @@
             str temp.output.menu.actions[].space, str temp.output.menu.actions[].brackets, \
             str temp.output.menu.actions[].slot_key // Temporary key for locating action entries \
 
+
+execute if score #debug_mode tpa.config matches 1 run tellraw @a [{translate: "[§bTPA§r] §6Debug§r: Chatbar menu rendered with %s ", with: [{storage: "tpa:tpa", nbt: "temp.output.menu"}]}]
+
 execute store result score #output.lines tpa.variables run data get storage tpa:tpa temp.output.menu.actions
 scoreboard players remove #output.lines tpa.variables 1
 execute store result score #output.columns tpa.variables run data get storage tpa:tpa temp.output.menu.columns
@@ -30,9 +33,6 @@ execute if score #output.pagination_controls tpa.variables matches 2.. run tellr
     {text: "", click_event: {action: "run_command", command: "/function tpa:users/page/next"}, extra: [{interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/next\"}}].brackets[0]"}, {interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/next\"}}].label"}, {interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/next\"}}].brackets[1]"}], hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.actions[{action:{command:\"/function tpa:users/page/next\"}}].tooltip"}}}, \
     {text: "", extra: [{interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.actions[{slot_key:\"next_page\"}].brackets[0]"}, {interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.actions[{slot_key:\"next_page\"}].label"}, {interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.actions[{slot_key:\"next_page\"}].brackets[1]"}], hover_event: {action: "show_text", value: {interpret: true, storage: "tpa:tpa", nbt: "temp.output.menu.actions[{slot_key:\"next_page\"}].tooltip"}}}, \
 ]
-
-
-execute if score #debug_mode tpa.config matches 1 run tellraw @a [{translate: "[§bTPA§r] §6Debug§r: Chatbar menu rendered with %s ", with: [{storage: "tpa:tpa", nbt: "temp.output.menu"}]}]
 
 data remove storage tpa:tpa temp.args
 data remove storage tpa:tpa temp.output.menu.actions[].space

@@ -17,10 +17,14 @@ function tpa:users/get
 scoreboard players operation #menu.uid tpa.variables = @s tpa.uid
 function tpa:menu/mark
 
+# Set the menu snapshot to the users set_name menu
 execute unless data storage tpa:tpa menu[{marked:1b}] run function tpa:menu/create
-data modify storage tpa:tpa menu[{marked:1b}].buttons set value [{input:1b}, {operation: {users: {set_name: {}}}}, {operation: {input: {abort: 1b}}}]
-
+data modify storage tpa:tpa menu[{marked:1b}].buttons set value [{input:1b, operation: {users: {menu: 1b}}}, {operation: {users: {set_name: {}}}}, {operation: {input: {abort: 1b}}}]
+execute store result storage tpa:tpa menu[{marked:1b}].buttons[1].users.set_name int 1 run scoreboard players get #users.index tpa.variables
 data remove storage tpa:tpa menu[{marked:1b}].marked
+
+# Set input listener to users set_name menu
+execute store result storage tpa:tpa temp.input.editor int 1 run scoreboard players get @s tpa.uid
 
 function tpa:load_lang
 
@@ -33,7 +37,7 @@ data modify storage tpa:tpa temp.output.menu.chatbar_title set from storage tpa:
 data modify storage tpa:tpa temp.output.menu.chatbar_title insert 1 from storage tpa:tpa temp.output.menu.title
 # Draft text input frame for user to combine the UUID from the 4 integer values
 data modify storage tpa:tpa temp.output.menu.inputs set value [{key: "name", type: "text", label: 300, label: ""}]
-data modify storage tpa:tpa temp.output.menu.actions set value [{action: {type: "dynamic/run_command", command: "/data modify storage tpa:tpa temp.input.value set value \"$(name)\""}, slot_key: "name_set"}, {action: {type: "run_command", command: "/function tpa:input/apply"}}, {action: {type: "run_command", command: "/function tpa:input/abort"}}]
+data modify storage tpa:tpa temp.output.menu.actions set value [{action: {type: "dynamic/run_command", template: "/data modify storage tpa:tpa temp.input.value set value \"$(name)\""}, slot_key: "name_set"}, {action: {type: "run_command", command: "/function tpa:input/apply"}}, {action: {type: "run_command", command: "/function tpa:input/abort"}}]
 data modify storage tpa:tpa temp.output.menu.actions[].width set value 100
 
 data modify storage tpa:tpa temp.output.menu.body.contents set from storage tpa:tpa loaded_lang.users_set_name_menu_body

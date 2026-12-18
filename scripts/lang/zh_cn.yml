@@ -438,6 +438,7 @@ users_selector_button_next_page_hoverevent: "§b点击查看下一页"
 users_selector_button_next_page_notexists_hoverevent: "§c这是最后一页"
 users_selector_index: "%2$s项用户槽位中的第%1$s项"
 users_selector_page_empty: "共%s个用户槽位, 本页暂无可用的玩家槽位"
+users_set_name_button: "§a输入名字"
 users_set_name_menu_title: "设置玩家用户名"
 users_set_name_menu_body: "你正在更改%s的用户名, 请在下方输入框中输入用户名后点击「输入名字」再点击「应用」来完成更改"
 users_set_name_menu_chatbar_body: >-
