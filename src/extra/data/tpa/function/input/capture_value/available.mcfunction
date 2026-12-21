@@ -7,6 +7,7 @@ function tpa:menu/mark
 data modify storage tpa:tpa temp.input.locked set value 1b
 data modify storage tpa:tpa menu[{marked:1b}].input set from storage tpa:tpa temp.input.value
 data modify storage tpa:tpa temp.operation set from storage tpa:tpa menu[{marked:1b}].buttons[{input: 1b}].operation
+scoreboard players set #input.parse_with_permission tpa.variables 1
 function tpa:input/parse_operation
 
 data remove storage tpa:tpa menu[{marked:1b}].marked

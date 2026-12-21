@@ -80,7 +80,7 @@ data modify storage tpa:tpa temp.output.menu.actions set value [\
     {label: ""}, \
     {action: {type: "minecraft:run_command", command: "/function tpa:users/page/next"}, label: "", tooltip: ""}, \
     {label: ""} \
-    ]
+]
 data modify storage tpa:tpa temp.output.menu.actions[].width set value 100
 
 data modify storage tpa:tpa temp.users.menu_name_slot_template set value [{color: "gold"}, " §8: ", {color: "aqua"}]
