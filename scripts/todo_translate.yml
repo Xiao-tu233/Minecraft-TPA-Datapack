@@ -16,10 +16,6 @@ languages:
       source: "§b放弃草稿并退出编辑菜单"
       status: missing_key
       translation: null
-    input_captured:
-      source: "已将「%s」存为草稿, 尚未生效. 请核对内容, 无误后点击「应用」, 或点击「取消」放弃"
-      status: missing_key
-      translation: null
     input_editor_offline:
       source: "正在编辑的玩家%s已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
       status: missing_key
@@ -30,6 +26,10 @@ languages:
       translation: null
     users_button_abort_hoverevent:
       source: "§b点击舍弃更改并退出用户名设置菜单"
+      status: missing_key
+      translation: null
+    users_button_apply_hoverevent_notavail:
+      source: "§b你需要先写入用户名"
       status: missing_key
       translation: null
     users_button_apply_hoverevent:
@@ -124,8 +124,24 @@ languages:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
       status: missing_key
       translation: null
+    users_set_name_again_button:
+      source: "§a重新输入"
+      status: missing_key
+      translation: null
+    users_set_name_again_button_hoverevent:
+      source: "§b点击重新输入名字"
+      status: missing_key
+      translation: null
     users_set_name_button:
       source: "§a输入名字"
+      status: missing_key
+      translation: null
+    users_set_name_confirm_menu_title:
+      source: "确认输入的玩家用户名"
+      status: missing_key
+      translation: null
+    users_set_name_confirm_menu_body:
+      source: "请确认要将玩家用户名更改为「%s」. 点击「应用」完成更改, 或点击「重新输入」修改内容. "
       status: missing_key
       translation: null
     users_set_name_menu_title:
@@ -133,13 +149,13 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_body:
-      source: "你正在更改%s的用户名, 请在下方输入框中输入用户名后点击「输入名字」再点击「应用」来完成更改"
+      source: "你正在更改%s的用户名, 请在下方输入框中输入用户名后点击「输入名字」再在稍后点击「应用」来完成更改"
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
       source: >-
-        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再点击「应用」完成更改。
-        命令示例：/data modify storage tpa:tpa temp.input.value set value "预期的用户名"
+        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再在稍后点击「应用」完成更改。                           命令示例：/data modify storage tpa:tpa
+        temp.input.value set value "预期的用户名"
       status: missing_key
       translation: null
     users_edit_uuid_array_input:
@@ -191,10 +207,6 @@ languages:
       source: "§b放弃草稿并退出编辑菜单"
       status: missing_key
       translation: null
-    input_captured:
-      source: "已将「%s」存为草稿, 尚未生效. 请核对内容, 无误后点击「应用」, 或点击「取消」放弃"
-      status: missing_key
-      translation: null
     input_editor_offline:
       source: "正在编辑的玩家%s已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
       status: missing_key
@@ -205,6 +217,10 @@ languages:
       translation: null
     users_button_abort_hoverevent:
       source: "§b点击舍弃更改并退出用户名设置菜单"
+      status: missing_key
+      translation: null
+    users_button_apply_hoverevent_notavail:
+      source: "§b你需要先写入用户名"
       status: missing_key
       translation: null
     users_button_apply_hoverevent:
@@ -299,8 +315,24 @@ languages:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
       status: missing_key
       translation: null
+    users_set_name_again_button:
+      source: "§a重新输入"
+      status: missing_key
+      translation: null
+    users_set_name_again_button_hoverevent:
+      source: "§b点击重新输入名字"
+      status: missing_key
+      translation: null
     users_set_name_button:
       source: "§a输入名字"
+      status: missing_key
+      translation: null
+    users_set_name_confirm_menu_title:
+      source: "确认输入的玩家用户名"
+      status: missing_key
+      translation: null
+    users_set_name_confirm_menu_body:
+      source: "请确认要将玩家用户名更改为「%s」. 点击「应用」完成更改, 或点击「重新输入」修改内容. "
       status: missing_key
       translation: null
     users_set_name_menu_title:
@@ -308,13 +340,13 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_body:
-      source: "你正在更改%s的用户名, 请在下方输入框中输入用户名后点击「输入名字」再点击「应用」来完成更改"
+      source: "你正在更改%s的用户名, 请在下方输入框中输入用户名后点击「输入名字」再在稍后点击「应用」来完成更改"
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
       source: >-
-        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再点击「应用」完成更改。
-        命令示例：/data modify storage tpa:tpa temp.input.value set value "预期的用户名"
+        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再在稍后点击「应用」完成更改。                           命令示例：/data modify storage tpa:tpa
+        temp.input.value set value "预期的用户名"
       status: missing_key
       translation: null
     users_edit_uuid_array_input:
@@ -366,10 +398,6 @@ languages:
       source: "§b放弃草稿并退出编辑菜单"
       status: missing_key
       translation: null
-    input_captured:
-      source: "已将「%s」存为草稿, 尚未生效. 请核对内容, 无误后点击「应用」, 或点击「取消」放弃"
-      status: missing_key
-      translation: null
     input_editor_offline:
       source: "正在编辑的玩家%s已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
       status: missing_key
@@ -380,6 +408,10 @@ languages:
       translation: null
     users_button_abort_hoverevent:
       source: "§b点击舍弃更改并退出用户名设置菜单"
+      status: missing_key
+      translation: null
+    users_button_apply_hoverevent_notavail:
+      source: "§b你需要先写入用户名"
       status: missing_key
       translation: null
     users_button_apply_hoverevent:
@@ -474,8 +506,24 @@ languages:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
       status: missing_key
       translation: null
+    users_set_name_again_button:
+      source: "§a重新输入"
+      status: missing_key
+      translation: null
+    users_set_name_again_button_hoverevent:
+      source: "§b点击重新输入名字"
+      status: missing_key
+      translation: null
     users_set_name_button:
       source: "§a输入名字"
+      status: missing_key
+      translation: null
+    users_set_name_confirm_menu_title:
+      source: "确认输入的玩家用户名"
+      status: missing_key
+      translation: null
+    users_set_name_confirm_menu_body:
+      source: "请确认要将玩家用户名更改为「%s」. 点击「应用」完成更改, 或点击「重新输入」修改内容. "
       status: missing_key
       translation: null
     users_set_name_menu_title:
@@ -483,13 +531,13 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_body:
-      source: "你正在更改%s的用户名, 请在下方输入框中输入用户名后点击「输入名字」再点击「应用」来完成更改"
+      source: "你正在更改%s的用户名, 请在下方输入框中输入用户名后点击「输入名字」再在稍后点击「应用」来完成更改"
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
       source: >-
-        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再点击「应用」完成更改。
-        命令示例：/data modify storage tpa:tpa temp.input.value set value "预期的用户名"
+        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再在稍后点击「应用」完成更改。                           命令示例：/data modify storage tpa:tpa
+        temp.input.value set value "预期的用户名"
       status: missing_key
       translation: null
     users_edit_uuid_array_input:
@@ -541,10 +589,6 @@ languages:
       source: "§b放弃草稿并退出编辑菜单"
       status: missing_key
       translation: null
-    input_captured:
-      source: "已将「%s」存为草稿, 尚未生效. 请核对内容, 无误后点击「应用」, 或点击「取消」放弃"
-      status: missing_key
-      translation: null
     input_editor_offline:
       source: "正在编辑的玩家%s已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
       status: missing_key
@@ -555,6 +599,10 @@ languages:
       translation: null
     users_button_abort_hoverevent:
       source: "§b点击舍弃更改并退出用户名设置菜单"
+      status: missing_key
+      translation: null
+    users_button_apply_hoverevent_notavail:
+      source: "§b你需要先写入用户名"
       status: missing_key
       translation: null
     users_button_apply_hoverevent:
@@ -649,8 +697,24 @@ languages:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
       status: missing_key
       translation: null
+    users_set_name_again_button:
+      source: "§a重新输入"
+      status: missing_key
+      translation: null
+    users_set_name_again_button_hoverevent:
+      source: "§b点击重新输入名字"
+      status: missing_key
+      translation: null
     users_set_name_button:
       source: "§a输入名字"
+      status: missing_key
+      translation: null
+    users_set_name_confirm_menu_title:
+      source: "确认输入的玩家用户名"
+      status: missing_key
+      translation: null
+    users_set_name_confirm_menu_body:
+      source: "请确认要将玩家用户名更改为「%s」. 点击「应用」完成更改, 或点击「重新输入」修改内容. "
       status: missing_key
       translation: null
     users_set_name_menu_title:
@@ -658,13 +722,13 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_body:
-      source: "你正在更改%s的用户名, 请在下方输入框中输入用户名后点击「输入名字」再点击「应用」来完成更改"
+      source: "你正在更改%s的用户名, 请在下方输入框中输入用户名后点击「输入名字」再在稍后点击「应用」来完成更改"
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
       source: >-
-        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再点击「应用」完成更改。
-        命令示例：/data modify storage tpa:tpa temp.input.value set value "预期的用户名"
+        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再在稍后点击「应用」完成更改。                           命令示例：/data modify storage tpa:tpa
+        temp.input.value set value "预期的用户名"
       status: missing_key
       translation: null
     users_edit_uuid_array_input:
@@ -716,10 +780,6 @@ languages:
       source: "§b放弃草稿并退出编辑菜单"
       status: missing_key
       translation: null
-    input_captured:
-      source: "已将「%s」存为草稿, 尚未生效. 请核对内容, 无误后点击「应用」, 或点击「取消」放弃"
-      status: missing_key
-      translation: null
     input_editor_offline:
       source: "正在编辑的玩家%s已离线, 本次输入未保存为草稿. 请重新打开编辑菜单后再输入"
       status: missing_key
@@ -730,6 +790,10 @@ languages:
       translation: null
     users_button_abort_hoverevent:
       source: "§b点击舍弃更改并退出用户名设置菜单"
+      status: missing_key
+      translation: null
+    users_button_apply_hoverevent_notavail:
+      source: "§b你需要先写入用户名"
       status: missing_key
       translation: null
     users_button_apply_hoverevent:
@@ -812,8 +876,24 @@ languages:
       source: "§c这是最后一页"
       status: missing_key
       translation: null
+    users_set_name_again_button:
+      source: "§a重新输入"
+      status: missing_key
+      translation: null
+    users_set_name_again_button_hoverevent:
+      source: "§b点击重新输入名字"
+      status: missing_key
+      translation: null
     users_set_name_button:
       source: "§a输入名字"
+      status: missing_key
+      translation: null
+    users_set_name_confirm_menu_title:
+      source: "确认输入的玩家用户名"
+      status: missing_key
+      translation: null
+    users_set_name_confirm_menu_body:
+      source: "请确认要将玩家用户名更改为「%s」. 点击「应用」完成更改, 或点击「重新输入」修改内容. "
       status: missing_key
       translation: null
     users_set_name_menu_title:
@@ -821,13 +901,13 @@ languages:
       status: missing_key
       translation: null
     users_set_name_menu_body:
-      source: "你正在更改%s的用户名, 请在下方输入框中输入用户名后点击「输入名字」再点击「应用」来完成更改"
+      source: "你正在更改%s的用户名, 请在下方输入框中输入用户名后点击「输入名字」再在稍后点击「应用」来完成更改"
       status: missing_key
       translation: null
     users_set_name_menu_chatbar_body:
       source: >-
-        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再点击「应用」完成更改。
-        命令示例：/data modify storage tpa:tpa temp.input.value set value "预期的用户名"
+        你正在更改%s的用户名。点击「输入名字」后，在聊天栏命令的引号中填入用户名并执行，再在稍后点击「应用」完成更改。                           命令示例：/data modify storage tpa:tpa
+        temp.input.value set value "预期的用户名"
       status: missing_key
       translation: null
     users_edit_uuid_array_input:

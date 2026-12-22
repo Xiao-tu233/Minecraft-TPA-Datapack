@@ -1,17 +1,7 @@
 # Parent function: tpa:users/set_name/slot_*
 
 #! Should also be availble to be parsed with argument of uid
-
-function tpa:users/page/get
-
-# #users.page.offset = (#users.page.result) *5
-scoreboard players operation #users.page.offset tpa.variables = #users.page.result tpa.variables
-scoreboard players remove #users.page.offset tpa.variables 1
-scoreboard players operation #users.page.offset tpa.variables *= #5 tpa.variables
-
-scoreboard players operation #users.index tpa.variables = #users.set_name.slot tpa.variables
-scoreboard players add #users.index tpa.variables 1
-scoreboard players operation #users.index tpa.variables += #users.page.offset tpa.variables
+execute if score #users.set_name.slot tpa.variables matches 0..4 run function tpa:users/set_name/parse_slot
 
 execute store result storage tpa:tpa temp.users.input.uid int 1 run scoreboard players get #users.index tpa.variables
 function tpa:users/get
@@ -20,9 +10,10 @@ scoreboard players operation #menu.uid tpa.variables = @s tpa.uid
 function tpa:menu/mark
 
 # Set the menu snapshot to the users set_name menu
+data remove storage tpa:tpa temp.input
 execute unless data storage tpa:tpa menu[{marked:1b}] run function tpa:menu/create
 data modify storage tpa:tpa menu[{marked:1b}].buttons set value [{input:1b, operation: {users: {set_name: {confirm: -1}}}}, {}, {operation: {users: {set_name: {abort: 1b}}}}]
-execute store result storage tpa:tpa menu[{marked:1b}].buttons[0].users.set_name.confirm int 1 run scoreboard players get #users.index tpa.variables
+execute store result storage tpa:tpa menu[{marked:1b}].buttons[0].operation.users.set_name.confirm int 1 run scoreboard players get #users.index tpa.variables
 data remove storage tpa:tpa menu[{marked:1b}].marked
 
 # Set input listener to users set_name menu
@@ -32,7 +23,7 @@ function tpa:load_lang
 
 
 data remove storage tpa:tpa temp.output
-data modify storage tpa:tpa temp.output.menu set value {type: "minecraft:multi_action", exit_action: {label: {translate: "gui.done"}, width: 200, action: {type: "show_dialog", dialog: "tpa:exit_dialog"}}, title: "", pause: false, after_action: "none", columns: 4, body: {type: "minecraft:plain_message", contents: []}, actions: []}
+data modify storage tpa:tpa temp.output.menu set value {type: "minecraft:multi_action", exit_action: {label: {translate: "gui.done"}, width: 200}, title: "", pause: false, after_action: "close", columns: 3, body: {type: "minecraft:plain_message", contents: []}, actions: []}
 
 data modify storage tpa:tpa temp.output.menu.title set from storage tpa:tpa loaded_lang.users_set_name_menu_title
 data modify storage tpa:tpa temp.output.menu.chatbar_title set from storage tpa:tpa loaded_lang.users_chatbar_title
