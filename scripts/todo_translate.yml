@@ -124,6 +124,10 @@ languages:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
       status: missing_key
       translation: null
+    users_set_name_apply:
+      source: "已将 UID %1$s 对应的玩家名更改为「%2$s」"
+      status: missing_key
+      translation: null
     users_set_name_again_button:
       source: "§a重新输入"
       status: missing_key
@@ -313,6 +317,10 @@ languages:
       translation: null
     users_selector_page_empty:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
+      status: missing_key
+      translation: null
+    users_set_name_apply:
+      source: "已将 UID %1$s 对应的玩家名更改为「%2$s」"
       status: missing_key
       translation: null
     users_set_name_again_button:
@@ -506,6 +514,10 @@ languages:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
       status: missing_key
       translation: null
+    users_set_name_apply:
+      source: "已将 UID %1$s 对应的玩家名更改为「%2$s」"
+      status: missing_key
+      translation: null
     users_set_name_again_button:
       source: "§a重新输入"
       status: missing_key
@@ -697,6 +709,10 @@ languages:
       source: "共%s个用户槽位, 本页暂无可用的玩家槽位"
       status: missing_key
       translation: null
+    users_set_name_apply:
+      source: "已将 UID %1$s 对应的玩家名更改为「%2$s」"
+      status: missing_key
+      translation: null
     users_set_name_again_button:
       source: "§a重新输入"
       status: missing_key
@@ -874,6 +890,10 @@ languages:
       translation: null
     users_selector_button_next_page_notexists_hoverevent:
       source: "§c这是最后一页"
+      status: missing_key
+      translation: null
+    users_set_name_apply:
+      source: "已将 UID %1$s 对应的玩家名更改为「%2$s」"
       status: missing_key
       translation: null
     users_set_name_again_button:

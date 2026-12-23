@@ -381,15 +381,9 @@ Project To-do lists:
       - 不得清掉其他玩家当前正在接收的输入
    - 修改同一条记录时采用后确认者生效，不额外加入 revision 冲突拦截
    - reload 可作为清理 temp.input 和玩家当前菜单快照的兜底，但不得重置 rid 分配计数
-   - 输入菜单应在公共邮箱被正确填入之前之后都渲染不同的菜单:
-      填入前的菜单:
-      - [填入xxx] [应用(不携带点击事件)] [取消] [重新输入(取消+重新打开该菜单)]
-      填入后的菜单:
-      - body.contents: loaded_lang.input_captured
-      - [填入xxx(不携带点击事件)] [应用] [取消] [重新输入(取消+重新打开该菜单)]
-
-
-- [ ] copy_to_clipboard操作类型根据版本如此操作:
+- [ ] users菜单应当携带玩家的在线信息  
+ 
+  [ ]  o y_to_clipboard操作类型根据版本如此操作:
    - 1.13-1.20.1 不提供动态的copy_to_clipboard操作
    - 1.20.2-1.21.4 菜单中的操作则给出二级菜单 该菜单使用宏函数填入数值
    - 1.21.5 使用 {text: ..., click_event: {action: "copy_to_clipboard", value: 预期复制值}} 传入menu接口中原有用于字符串的数据存储路径 注意避免菜单接口定义中需要避免外部仍存在click_event字段覆盖被解析的原copy_to_clipboard字段

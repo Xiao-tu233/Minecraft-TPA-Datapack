@@ -264,6 +264,10 @@ temp.teleport.Dimension
   例如 `Some language %1$s other languages %2$s more languages` 会被拆成三个
   文本片段，并生成 `_format: 0`；`0` 表示参数仍按 `1, 2` 的自然顺序排列。
   翻译者应编辑原始字符串，不要手动翻译、删除或重命名这些 `_format` 键。
+- `sync_lang.py` 会把带一个 `%s` 占位符的语言字符串生成为两个字符串片段；
+  运行时可将参数组件插入片段列表的索引 `1`，得到“前缀、参数、后缀”的顺序。
+  多参数字符串同样按占位符拆成片段，插入位置应依据占位符顺序和生成的 `_format`
+  元数据处理，不能把生成结果当作单一字符串直接替换。
 - 主包已迁移到 `src/extra` 构建架构；版本特有手写内容放在
   `src/extra/<version>/data`，通用语法转换放在 `scripts/build_rules/`。
 - Home 的列表式 `get`、`set`、`remove` 接口和 Warp 的 `dimension` 字段迁移流程
@@ -361,6 +365,11 @@ data modify storage tpa:tpa temp.output.arg set string storage tpa:tpa temp.outp
   `temp.name`；调用时必须保证 `@s` 是目标玩家。加载函数会尝试生成该实体。
 - Carpet 假人修复通过 `tpa:fake_player_fix/tag` 的宏参数调用；修改该流程时必须同时
   验证开启和关闭配置时普通玩家都满足 `tpa:available`。
+- `users/set_name` 的输入监听和确认菜单通过玩家 UID 对应的菜单快照关联：
+  `menu[{marked:1b}].buttons[{input:1b}].operation` 记录目标操作，快照中的
+  `input` 保存待写入的玩家名。应用时必须重新通过 UID 读取用户记录，并确认
+  `users/get` 与 `users/set` 的 `#users.result` 均为 `1` 后才能删除快照或输出成功；
+  失败时保留确认快照，避免报告未发生的更改。
 
 ## 下一步计划
 

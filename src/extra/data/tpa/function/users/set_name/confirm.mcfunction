@@ -13,9 +13,6 @@ data modify storage tpa:tpa menu[{marked:1b}].buttons[0].operation.users.set_nam
 data modify storage tpa:tpa menu[{marked:1b}].buttons[1].operation.users.set_name.apply set from storage tpa:tpa temp.operation.users.set_name.confirm
 data remove storage tpa:tpa menu[{marked:1b}].marked
 
-# Set input listener to users set_name menu
-execute store result storage tpa:tpa temp.input.editor int 1 run scoreboard players get @s tpa.uid
-
 function tpa:load_lang
 
 
