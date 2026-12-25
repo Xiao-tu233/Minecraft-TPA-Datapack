@@ -1,9 +1,11 @@
 # Called by: (Player) Any OP, Quoted by: tpa:users/set_name (parsed operation in fact)
 
-data modify storage tpa:tpa temp.users.input.uid set from storage tpa:tpa temp.operation.users.set_name.confirm
-function tpa:users/get
+data remove storage tpa:tpa temp.users.mark.input
+data modify storage tpa:tpa temp.users.mark.input.uid set from storage tpa:tpa temp.operation.users.set_name.confirm
+function tpa:users/mark
 
-scoreboard players operation #menu.uid tpa.variables = @s tpa.uid
+data remove storage tpa:tpa temp.menu.mark.input
+execute store result storage tpa:tpa temp.menu.mark.input.uid int 1 run scoreboard players get @s tpa.uid
 function tpa:menu/mark
 
 # Set the menu snapshot to the users set_name menu
@@ -11,10 +13,8 @@ execute unless data storage tpa:tpa menu[{marked:1b}] run function tpa:menu/crea
 data modify storage tpa:tpa menu[{marked:1b}].buttons set value [{operation: {users: {set_name: 1b}}}, {operation: {users: {set_name: {apply: 1b}}}}, {operation: {users: {set_name: {abort: 1b}}}}]
 data modify storage tpa:tpa menu[{marked:1b}].buttons[0].operation.users.set_name set from storage tpa:tpa temp.operation.users.set_name.confirm
 data modify storage tpa:tpa menu[{marked:1b}].buttons[1].operation.users.set_name.apply set from storage tpa:tpa temp.operation.users.set_name.confirm
-data remove storage tpa:tpa menu[{marked:1b}].marked
 
 function tpa:load_lang
-
 
 data remove storage tpa:tpa temp.output
 data modify storage tpa:tpa temp.output.menu set value {type: "minecraft:multi_action", exit_action: {label: {translate: "gui.done"}, width: 200}, title: "", pause: false, after_action: "close", columns: 3, body: {type: "minecraft:plain_message", contents: []}, actions: []}

@@ -11,8 +11,9 @@ scoreboard players operation #users.index tpa.variables = #users.copy_name.slot 
 scoreboard players add #users.index tpa.variables 1
 scoreboard players operation #users.index tpa.variables += #users.page.offset tpa.variables
 
-execute store result storage tpa:tpa temp.users.input.uid int 1 run scoreboard players get #users.index tpa.variables
-function tpa:users/get
+data remove storage tpa:tpa temp.users.mark.input
+execute store result storage tpa:tpa temp.users.mark.input.uid int 1 run scoreboard players get #users.index tpa.variables
+function tpa:users/mark
 
 function tpa:load_lang
 
@@ -26,8 +27,8 @@ data modify storage tpa:tpa temp.output.menu.chatbar_title insert 1 from storage
 data modify storage tpa:tpa temp.output.menu.actions set value [{action: {type: "copy_to_clipboard"}, slot_key: "name_copy"}]
 data modify storage tpa:tpa temp.output.menu.actions[].width set value 100
 
-data modify storage tpa:tpa temp.output.menu.body.contents append from storage tpa:tpa temp.users.result.name
-data modify storage tpa:tpa temp.output.menu.actions[0].action.value set string storage tpa:tpa temp.users.result.name
+data modify storage tpa:tpa temp.output.menu.body.contents append from storage tpa:tpa users[{marked:1b}].name
+data modify storage tpa:tpa temp.output.menu.actions[0].action.value set string storage tpa:tpa users[{marked:1b}].name
 
 data modify storage tpa:tpa temp.output.menu.actions[0].label set from storage tpa:tpa loaded_lang.users_copy_name_button
 data modify storage tpa:tpa temp.output.menu.actions[0].tooltip set from storage tpa:tpa loaded_lang.users_copy_name_button_hoverevent
@@ -35,6 +36,6 @@ data modify storage tpa:tpa temp.output.menu.actions[0].brackets set from storag
 data modify storage tpa:tpa temp.output.menu.actions[0].space set value " "
 
 data modify storage tpa:tpa temp.output.menu.actions[].chatbar_clickevent set value {text: "", click_event: {action: "copy_to_clipboard"}}
-data modify storage tpa:tpa temp.output.menu.actions[0].chatbar_clickevent.click_event.value set string storage tpa:tpa temp.users.result.name
+data modify storage tpa:tpa temp.output.menu.actions[0].chatbar_clickevent.click_event.value set string storage tpa:tpa users[{marked:1b}].name
 
 function tpa:output/menu

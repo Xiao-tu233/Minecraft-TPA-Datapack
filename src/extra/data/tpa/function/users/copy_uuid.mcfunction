@@ -11,8 +11,9 @@ scoreboard players operation #users.index tpa.variables = #users.copy_uuid.slot 
 scoreboard players add #users.index tpa.variables 1
 scoreboard players operation #users.index tpa.variables += #users.page.offset tpa.variables
 
-execute store result storage tpa:tpa temp.users.input.uid int 1 run scoreboard players get #users.index tpa.variables
-function tpa:users/get
+data remove storage tpa:tpa temp.users.mark.input
+execute store result storage tpa:tpa temp.users.mark.input.uid int 1 run scoreboard players get #users.index tpa.variables
+function tpa:users/mark
 
 function tpa:load_lang
 
@@ -30,15 +31,15 @@ data modify storage tpa:tpa temp.output.menu.actions set value [{action: {type: 
 data modify storage tpa:tpa temp.output.menu.actions[].width set value 100
 
 data modify storage tpa:tpa temp.output.menu.body.contents set value ["[I;", ", ", ", ", ", ", "]"]
-data modify storage tpa:tpa temp.output.menu.body.contents insert 1 string storage tpa:tpa temp.users.result.uuid[0]
-data modify storage tpa:tpa temp.output.menu.body.contents insert 3 string storage tpa:tpa temp.users.result.uuid[1]
-data modify storage tpa:tpa temp.output.menu.body.contents insert 5 string storage tpa:tpa temp.users.result.uuid[2]
-data modify storage tpa:tpa temp.output.menu.body.contents insert 7 string storage tpa:tpa temp.users.result.uuid[3]
+data modify storage tpa:tpa temp.output.menu.body.contents insert 1 string storage tpa:tpa users[{marked:1b}].uuid[0]
+data modify storage tpa:tpa temp.output.menu.body.contents insert 3 string storage tpa:tpa users[{marked:1b}].uuid[1]
+data modify storage tpa:tpa temp.output.menu.body.contents insert 5 string storage tpa:tpa users[{marked:1b}].uuid[2]
+data modify storage tpa:tpa temp.output.menu.body.contents insert 7 string storage tpa:tpa users[{marked:1b}].uuid[3]
 
-data modify storage tpa:tpa temp.output.menu.actions[0].action.value set string storage tpa:tpa temp.users.result.uuid[0]
-data modify storage tpa:tpa temp.output.menu.actions[1].action.value set string storage tpa:tpa temp.users.result.uuid[1]
-data modify storage tpa:tpa temp.output.menu.actions[2].action.value set string storage tpa:tpa temp.users.result.uuid[2]
-data modify storage tpa:tpa temp.output.menu.actions[3].action.value set string storage tpa:tpa temp.users.result.uuid[3]
+data modify storage tpa:tpa temp.output.menu.actions[0].action.value set string storage tpa:tpa users[{marked:1b}].uuid[0]
+data modify storage tpa:tpa temp.output.menu.actions[1].action.value set string storage tpa:tpa users[{marked:1b}].uuid[1]
+data modify storage tpa:tpa temp.output.menu.actions[2].action.value set string storage tpa:tpa users[{marked:1b}].uuid[2]
+data modify storage tpa:tpa temp.output.menu.actions[3].action.value set string storage tpa:tpa users[{marked:1b}].uuid[3]
 
 data modify storage tpa:tpa temp.output.menu.actions[0].label set from storage tpa:tpa loaded_lang.users_copy_uuid_button_msbhi
 data modify storage tpa:tpa temp.output.menu.actions[1].label set from storage tpa:tpa loaded_lang.users_copy_uuid_button_msblo
@@ -52,9 +53,9 @@ data modify storage tpa:tpa temp.output.menu.actions[].brackets set from storage
 data modify storage tpa:tpa temp.output.menu.actions[].space set value " "
 
 data modify storage tpa:tpa temp.output.menu.actions[].chatbar_clickevent set value {text: "", click_event: {action: "copy_to_clipboard"}}
-data modify storage tpa:tpa temp.output.menu.actions[0].chatbar_clickevent.click_event.value set string storage tpa:tpa temp.users.result.uuid[0]
-data modify storage tpa:tpa temp.output.menu.actions[1].chatbar_clickevent.click_event.value set string storage tpa:tpa temp.users.result.uuid[1]
-data modify storage tpa:tpa temp.output.menu.actions[2].chatbar_clickevent.click_event.value set string storage tpa:tpa temp.users.result.uuid[2]
-data modify storage tpa:tpa temp.output.menu.actions[3].chatbar_clickevent.click_event.value set string storage tpa:tpa temp.users.result.uuid[3]
+data modify storage tpa:tpa temp.output.menu.actions[0].chatbar_clickevent.click_event.value set string storage tpa:tpa users[{marked:1b}].uuid[0]
+data modify storage tpa:tpa temp.output.menu.actions[1].chatbar_clickevent.click_event.value set string storage tpa:tpa users[{marked:1b}].uuid[1]
+data modify storage tpa:tpa temp.output.menu.actions[2].chatbar_clickevent.click_event.value set string storage tpa:tpa users[{marked:1b}].uuid[2]
+data modify storage tpa:tpa temp.output.menu.actions[3].chatbar_clickevent.click_event.value set string storage tpa:tpa users[{marked:1b}].uuid[3]
 
 function tpa:output/menu

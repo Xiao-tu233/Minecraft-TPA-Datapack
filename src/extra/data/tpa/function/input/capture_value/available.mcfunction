@@ -1,7 +1,7 @@
 # Parent function: tpa:input/capture_value
 
-scoreboard players set #menu.uid tpa.variables 0
-execute if data storage tpa:tpa temp.input.editor store result score #menu.uid tpa.variables run data get storage tpa:tpa temp.input.editor
+data remove storage tpa:tpa temp.menu.mark.input
+execute if data storage tpa:tpa temp.input.editor store result storage tpa:tpa temp.menu.mark.input.uid int 1 run data get storage tpa:tpa temp.input.editor
 function tpa:menu/mark
 
 execute if score #debug_mode tpa.config matches 1 run tellraw @a {translate: "[§bTPA§r] §6Debug§r: Captured input value \"%s\" from player %s", with: [{storage: "tpa:tpa", nbt: "temp.input.value"}, {selector: "@s"}]}

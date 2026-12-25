@@ -83,7 +83,7 @@ data modify storage tpa:tpa temp.output.menu.actions set value [\
 ]
 data modify storage tpa:tpa temp.output.menu.actions[].width set value 100
 
-data modify storage tpa:tpa temp.users.menu_name_slot_template set value [{color: "gold"}, " §8: ", {color: "aqua"}]
+data modify storage tpa:tpa temp.users.menu_name_slot_template set value [{color: "gold"}, " §8: ", {color: "aqua"}, " ", ""]
 data modify storage tpa:tpa temp.users.menu_empty_slot_template set value [{color: "white"}, " §8: ", {text: "(", color: "gray"}, {text: "", color: "gray"}, {text: ")", color: "gray"}]
 
 execute unless data storage tpa:tpa temp.users.menu_user_entries[0].missing run function tpa:users/menu/slot_exists/slot_0

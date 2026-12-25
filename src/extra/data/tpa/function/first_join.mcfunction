@@ -1,3 +1,23 @@
+# Parent function: tpa:on_join
+
+# Register if player is pre-reg with uuid
+data remove storage tpa:tpa temp.users.mark.input
+data modify storage tpa:tpa temp.users.mark.input.uuid set from entity @s UUID
+function tpa:users/mark
+
+# Register if player is pre-reg with name
+data remove storage tpa:tpa temp.name
+function tpa:get_name
+data remove storage tpa:tpa temp.users.mark.input
+data modify storage tpa:tpa temp.users.mark.input.name set from storage tpa:tpa temp.name
+execute unless data storage tpa:tpa users[{marked:1b}] run function tpa:users/mark
+
+# Allocate vt. means to set aside or distribute something for a particular purpose.
+execute unless data storage tpa:tpa users[{marked:1b}] run function tpa:users/allocate_uid
+data modify storage tpa:tpa users[{marked:1b}].name set from storage tpa:tpa temp.name
+data modify storage tpa:tpa users[{marked:1b}].uuid set from entity @s UUID
+data modify storage tpa:tpa users[{marked:1b}].previous_names set value []
+
 # init players' options
 execute unless score @s tpa.tpaccept_toggle = @s tpa.tpaccept_toggle run scoreboard players set @s tpa.tpaccept_toggle 0
 execute unless score @s tpa.mute = @s tpa.mute run scoreboard players set @s tpa.mute 0

@@ -1,5 +1,5 @@
 # Creates a new profile of menu for a player, and mark it as well
-# Input: #menu.uid
+# Input: temp.menu.mark.input {uid: int}
 
 data remove storage tpa:tpa menu[{marked:1b}].marked
 data modify storage tpa:tpa menu append value {marked: 1b}

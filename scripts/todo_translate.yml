@@ -92,6 +92,14 @@ languages:
       source: "§b点击打开游戏名复制菜单"
       status: missing_key
       translation: null
+    users_offline:
+      source: "§8离线"
+      status: missing_key
+      translation: null
+    users_online:
+      source: "§a在线"
+      status: missing_key
+      translation: null
     users_selector_button_previous_page:
       source: "◀ 上一页"
       status: missing_key
@@ -285,6 +293,14 @@ languages:
       translation: null
     users_menu_copy_name_hover:
       source: "§b点击打开游戏名复制菜单"
+      status: missing_key
+      translation: null
+    users_offline:
+      source: "§8离线"
+      status: missing_key
+      translation: null
+    users_online:
+      source: "§a在线"
       status: missing_key
       translation: null
     users_selector_button_previous_page:
@@ -482,6 +498,14 @@ languages:
       source: "§b点击打开游戏名复制菜单"
       status: missing_key
       translation: null
+    users_offline:
+      source: "§8离线"
+      status: missing_key
+      translation: null
+    users_online:
+      source: "§a在线"
+      status: missing_key
+      translation: null
     users_selector_button_previous_page:
       source: "◀ 上一页"
       status: missing_key
@@ -677,6 +701,14 @@ languages:
       source: "§b点击打开游戏名复制菜单"
       status: missing_key
       translation: null
+    users_offline:
+      source: "§8离线"
+      status: missing_key
+      translation: null
+    users_online:
+      source: "§a在线"
+      status: missing_key
+      translation: null
     users_selector_button_previous_page:
       source: "◀ 上一页"
       status: missing_key
@@ -866,6 +898,14 @@ languages:
       translation: null
     users_menu_copy_name_hover:
       source: "§b点击打开游戏名复制菜单"
+      status: missing_key
+      translation: null
+    users_offline:
+      source: "§8离线"
+      status: missing_key
+      translation: null
+    users_online:
+      source: "§a在线"
       status: missing_key
       translation: null
     users_selector_button_previous_page:

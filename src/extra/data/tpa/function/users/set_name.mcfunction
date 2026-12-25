@@ -1,11 +1,10 @@
 # Parent function: tpa:users/set_name/slot_*
+# Input: #users.index
 
 execute if score #users.set_name.slot tpa.variables matches 0..4 run function tpa:users/set_name/parse_slot
 
-execute store result storage tpa:tpa temp.users.input.uid int 1 run scoreboard players get #users.index tpa.variables
-function tpa:users/get
-
-scoreboard players operation #menu.uid tpa.variables = @s tpa.uid
+data remove storage tpa:tpa temp.menu.mark.input
+execute store result storage tpa:tpa temp.menu.mark.input.uid int 1 run scoreboard players get @s tpa.uid
 function tpa:menu/mark
 
 # Set the menu snapshot to the users set_name menu
@@ -13,7 +12,6 @@ data remove storage tpa:tpa temp.input
 execute unless data storage tpa:tpa menu[{marked:1b}] run function tpa:menu/create
 data modify storage tpa:tpa menu[{marked:1b}].buttons set value [{input: 1b, operation: {users: {set_name: {confirm: -1}}}}, {}, {operation: {users: {set_name: {abort: 1b}}}}]
 execute store result storage tpa:tpa menu[{marked:1b}].buttons[0].operation.users.set_name.confirm int 1 run scoreboard players get #users.index tpa.variables
-data remove storage tpa:tpa menu[{marked:1b}].marked
 
 # Set input listener to users set_name menu
 execute store result storage tpa:tpa temp.input.editor int 1 run scoreboard players get @s tpa.uid

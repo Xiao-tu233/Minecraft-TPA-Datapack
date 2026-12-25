@@ -6,6 +6,9 @@ data modify storage tpa:tpa temp.users.menu_action.label[0].text set string stor
 data modify storage tpa:tpa temp.users.menu_action.label[2].text set from storage tpa:tpa temp.users.menu_user_entries[1].name
 data modify storage tpa:tpa temp.users.menu_action.action.value set from storage tpa:tpa temp.users.menu_user_entries[1].name
 data modify storage tpa:tpa temp.users.menu_action.tooltip set from storage tpa:tpa loaded_lang.users_name_hoverevent
+execute store result score #users.menu.player_online tpa.variables run data get storage tpa:tpa temp.users.menu_user_entries[1].online
+execute if score #users.menu.player_online tpa.variables matches 1 run data modify storage tpa:tpa temp.users.menu_action.label[4] set from storage tpa:tpa loaded_lang.users_online
+execute if score #users.menu.player_online tpa.variables matches 0 run data modify storage tpa:tpa temp.users.menu_action.label[4] set from storage tpa:tpa loaded_lang.users_offline
 data modify storage tpa:tpa temp.output.menu.actions[{slot_key:"name_slot_1"}] merge from storage tpa:tpa temp.users.menu_action
 
 data remove storage tpa:tpa temp.users.menu_action
